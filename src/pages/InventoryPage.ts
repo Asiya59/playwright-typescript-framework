@@ -1,0 +1,68 @@
+import type { Locator, Page } from '@playwright/test';
+
+export type SortOrder = 'az' | 'za' | 'lohi' | 'hilo';
+
+/**
+ * The product list shown after a successful login.
+ * Sort values match the <option value="..."> attributes on the demo site.
+ */
+export class InventoryPage {
+  readonly title: Locator;
+  readonly sortSelect: Locator;
+  readonly cartBadge: Locator;
+  readonly cartLink: Locator;
+  private readonly names: Locator;
+  private readonly prices: Locator;
+  private readonly openMenuButton: Locator;
+  private readonly logoutLink: Locator;
+
+  constructor(private readonly page: Page) {
+    this.title = page.getByTestId('title');
+    this.sortSelect = page.getByTestId('product-sort-container');
+    this.cartBadge = page.getByTestId('shopping-cart-badge');
+    this.cartLink = page.getByTestId('shopping-cart-link');
+    this.names = page.getByTestId('inventory-item-name');
+    this.prices = page.getByTestId('inventory-item-price');
+    // data-test="open-menu" is on the icon. The button on top of it receives the click.
+    this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
+    this.logoutLink = page.getByTestId('logout-sidebar-link');
+  }
+
+  async sortBy(order: SortOrder): Promise<void> {
+    await this.sortSelect.selectOption(order);
+  }
+
+  /** Names in the order currently shown on the page, top to bottom. */
+  async productNames(): Promise<string[]> {
+    return this.names.allTextContents();
+  }
+
+  /** Prices as numbers, in the order currently shown on the page. */
+  async productPrices(): Promise<number[]> {
+    const texts = await this.prices.allTextContents();
+    return texts.map((text) => Number(text.replace(/[^0-9.]/g, '')));
+  }
+
+  async addProduct(slug: string): Promise<void> {
+    await this.page.getByTestId(`add-to-cart-${slug}`).click();
+  }
+
+  /** The button that replaces Add to cart after the item is in the cart. */
+  removeButton(slug: string): Locator {
+    return this.page.getByTestId(`remove-${slug}`);
+  }
+
+  async openCart(): Promise<void> {
+    await this.cartLink.click();
+  }
+
+  /**
+   * Opens the menu, then clicks Logout.
+   * click() waits until the link is visible and has stopped moving,
+   * so the menu animation does not need a sleep.
+   */
+  async logout(): Promise<void> {
+    await this.openMenuButton.click();
+    await this.logoutLink.click();
+  }
+}
