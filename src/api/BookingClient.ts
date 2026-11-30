@@ -1,0 +1,75 @@
+import type { APIRequestContext, APIResponse } from '@playwright/test';
+import type { Booking } from './schemas';
+
+const jsonHeaders = {
+  Accept: 'application/json',
+  'Content-Type': 'application/json',
+};
+
+/**
+ * Thin wrapper around Restful Booker.
+ * Methods return the raw response. Tests decide what status and body are correct,
+ * including the odd cases (create is 200, delete is 201, a bad password is still 200).
+ * The client does not hide those details inside a "success" object.
+ */
+export class BookingClient {
+  // Heroku can be slow to wake up. This is a request limit, not a sleep.
+  private readonly timeout = 45_000;
+
+  constructor(private readonly request: APIRequestContext) {}
+
+  /** The token from POST /auth is sent back as a cookie, not as a Bearer header. */
+  private withToken(token: string): Record<string, string> {
+    return {
+      ...jsonHeaders,
+      Cookie: `token=${token}`,
+    };
+  }
+
+  auth(username: string, password: string): Promise<APIResponse> {
+    return this.request.post('/auth', {
+      headers: jsonHeaders,
+      data: { username, password },
+      timeout: this.timeout,
+    });
+  }
+
+  createBooking(booking: Booking): Promise<APIResponse> {
+    return this.request.post('/booking', {
+      headers: jsonHeaders,
+      data: booking,
+      timeout: this.timeout,
+    });
+  }
+
+  getBooking(id: number): Promise<APIResponse> {
+    return this.request.get(`/booking/${id}`, {
+      headers: { Accept: 'application/json' },
+      timeout: this.timeout,
+    });
+  }
+
+  updateBooking(id: number, booking: Booking, token: string): Promise<APIResponse> {
+    return this.request.put(`/booking/${id}`, {
+      headers: this.withToken(token),
+      data: booking,
+      timeout: this.timeout,
+    });
+  }
+
+  /** PATCH sends only the fields that should change. */
+  partialUpdateBooking(id: number, patch: Partial<Booking>, token: string): Promise<APIResponse> {
+    return this.request.patch(`/booking/${id}`, {
+      headers: this.withToken(token),
+      data: patch,
+      timeout: this.timeout,
+    });
+  }
+
+  deleteBooking(id: number, token: string): Promise<APIResponse> {
+    return this.request.delete(`/booking/${id}`, {
+      headers: this.withToken(token),
+      timeout: this.timeout,
+    });
+  }
+}
