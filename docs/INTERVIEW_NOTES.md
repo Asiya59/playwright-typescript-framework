@@ -2,12 +2,12 @@
 
 Read this the night before a demo. The words are short on purpose, so you can say them out loud.
 
-The suite has 22 test cases. Thirteen of them drive SauceDemo in a browser. Nine of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit.
+The suite has 28 test cases. Nineteen of them drive SauceDemo in a browser. Nine of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit.
 
 ## How to demo it in five minutes
 
 1. Open the project and show the folder list. Say: pages, API client, fixtures, specs, config, workflow.
-2. Open `tests/ui/checkout.spec.ts`. Walk one happy path: add a bag, fill the form, finish, see the thank-you text.
+2. Open `tests/ui/checkout.spec.ts`. Walk one happy path: add a bag, fill the form, finish, see the thank-you text. If they ask about the price, open [US-01](user-stories/checkout-order-total.md) and `tests/ui/order-total.spec.ts`. That story checks the 8% tax, a two-item total, and both cancel paths.
 3. Open `src/pages/CheckoutPage.ts`. Point out that the page object clicks and fills. The spec file is where the expected text lives.
 4. Open `tests/api/bookings.spec.ts` and `src/api/schemas.ts`. Show a create call, then the Zod check, then the odd status code (create is 200, delete is 201).
 5. Open `.github/workflows/ci.yml`. Show lint, browsers, tests, the report artifact, and the Pages job that runs on main only.
