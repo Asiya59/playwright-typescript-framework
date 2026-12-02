@@ -8,8 +8,12 @@
  */
 export const backpack = {
   slug: 'sauce-labs-backpack',
+  // The item page is /inventory-item.html?id=4.
+  id: 4,
   name: 'Sauce Labs Backpack',
   priceLabel: '$29.99',
+  description:
+    'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
 } as const;
 
 export const namesAtoZ = [

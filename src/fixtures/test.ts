@@ -14,6 +14,7 @@ import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { LoginPage } from '../pages/LoginPage';
+import { ProductPage } from '../pages/ProductPage';
 
 type CreatedBooking = {
   id: number;
@@ -23,6 +24,7 @@ type CreatedBooking = {
 type Fixtures = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
+  productPage: ProductPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
   /** A page that is already logged in as the standard user, on the inventory screen. */
@@ -50,6 +52,10 @@ export const test = base.extend<Fixtures>({
 
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
+  },
+
+  productPage: async ({ page }, use) => {
+    await use(new ProductPage(page));
   },
 
   cartPage: async ({ page }, use) => {
