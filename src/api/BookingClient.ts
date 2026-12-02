@@ -49,6 +49,18 @@ export class BookingClient {
     });
   }
 
+  /**
+   * GET /booking?checkin=&checkout=
+   * Returns booking ids. The test decides which dates count as a match.
+   */
+  findBookingsByDate(checkin: string, checkout: string): Promise<APIResponse> {
+    return this.request.get('/booking', {
+      headers: { Accept: 'application/json' },
+      params: { checkin, checkout },
+      timeout: this.timeout,
+    });
+  }
+
   updateBooking(id: number, booking: Booking, token: string): Promise<APIResponse> {
     return this.request.put(`/booking/${id}`, {
       headers: this.withToken(token),
