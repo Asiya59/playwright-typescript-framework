@@ -42,9 +42,55 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /booking with a caller-supplied body.
+   * A string is sent unchanged, so a test can pass text that is not JSON.
+   * An object is serialized as JSON, the same way createBooking does.
+   */
+  postBookingBody(body: string | Record<string, unknown>): Promise<APIResponse> {
+    return this.request.post('/booking', {
+      headers: jsonHeaders,
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   getBooking(id: number): Promise<APIResponse> {
     return this.request.get(`/booking/${id}`, {
       headers: { Accept: 'application/json' },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
+   * GET /booking?checkin=&checkout=
+   * Returns booking ids. The test decides which dates count as a match.
+   */
+  findBookingsByDate(checkin: string, checkout: string): Promise<APIResponse> {
+    return this.request.get('/booking', {
+      headers: { Accept: 'application/json' },
+      params: { checkin, checkout },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
+   * GET /booking with optional name filters.
+   * The API matches the full name, and the match is case-sensitive.
+   * An empty filter list returns every booking id.
+   */
+  getBookingIds(filters: { firstname?: string; lastname?: string } = {}): Promise<APIResponse> {
+    const params: Record<string, string> = {};
+    if (filters.firstname !== undefined) {
+      params.firstname = filters.firstname;
+    }
+    if (filters.lastname !== undefined) {
+      params.lastname = filters.lastname;
+    }
+
+    return this.request.get('/booking', {
+      headers: { Accept: 'application/json' },
+      params,
       timeout: this.timeout,
     });
   }

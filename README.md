@@ -10,15 +10,18 @@ Latest HTML report (after GitHub Pages is switched on): [asiya59.github.io/playw
 
 ## What the suite covers
 
-22 test cases. The 13 UI cases run on Chromium, Firefox, and WebKit. The 9 API cases run once, with no browser.
+28 test cases. The 19 UI cases run on Chromium, Firefox, and WebKit. The 9 API cases run once, with no browser.
 
-| Area     | Cases                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------ |
-| Login    | valid user, locked-out user, bad password, empty fields, logout                                        |
-| Catalog  | sort by name (A–Z and Z–A) and by price (low–high and high–low)                                        |
-| Cart     | add an item, remove it                                                                                 |
-| Checkout | full purchase, and the three required-field errors                                                     |
-| API      | auth token, bad password, create, get, full update, partial update, delete, bad token, missing booking |
+| Area        | Cases                                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| Login       | valid user, locked-out user, bad password, empty fields, logout                                        |
+| Catalog     | sort by name (A–Z and Z–A) and by price (low–high and high–low)                                        |
+| Cart        | add an item, remove it                                                                                 |
+| Checkout    | full purchase, and the three required-field errors                                                     |
+| Order total | one item, two items, tax, remove an item, blocked overview, both cancel paths                          |
+| API         | auth token, bad password, create, get, full update, partial update, delete, bad token, missing booking |
+
+The order-total row is [US-01](docs/user-stories/checkout-order-total.md): the shopper reviews item total, 8% tax, and the amount due before paying. Each acceptance criterion maps to a test title in `tests/ui/order-total.spec.ts`.
 
 API responses are checked with [Zod](https://zod.dev) schemas, not only status codes.
 
@@ -70,10 +73,11 @@ src/pages/                 page objects for login, inventory, cart, checkout
 src/api/BookingClient.ts   typed HTTP calls for Restful Booker
 src/api/schemas.ts         Zod schemas and the types inferred from them
 src/fixtures/test.ts       logged-in page, API client, auth token, booking
-src/data/                  demo users, catalog facts, faker builders
+src/data/                  demo users, catalog facts, tax rule, faker builders
 tests/ui/                  browser specs
 tests/api/                 API specs
 .github/workflows/ci.yml   lint, test, report artifact, Pages deploy
+docs/user-stories/         agile stories and acceptance criteria
 docs/INTERVIEW_NOTES.md    design choices and short answers
 docs/ROADMAP.md            what v2 would add
 ```
@@ -121,6 +125,12 @@ Every test is `@regression`. A small happy-path set is also `@smoke`. UI tests a
 
 ```bash
 npx playwright test --grep @smoke --project=chromium --project=api
+```
+
+The order-total story on one browser:
+
+```bash
+npx playwright test tests/ui/order-total.spec.ts --project=chromium
 ```
 
 ## CI and the HTML report

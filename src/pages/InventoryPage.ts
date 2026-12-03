@@ -13,6 +13,7 @@ export class InventoryPage {
   readonly cartLink: Locator;
   private readonly names: Locator;
   private readonly prices: Locator;
+  private readonly images: Locator;
   private readonly openMenuButton: Locator;
   private readonly logoutLink: Locator;
 
@@ -23,6 +24,8 @@ export class InventoryPage {
     this.cartLink = page.getByTestId('shopping-cart-link');
     this.names = page.getByTestId('inventory-item-name');
     this.prices = page.getByTestId('inventory-item-price');
+    // Each product img has its own data-test, ending in "-img".
+    this.images = page.locator('img[data-test^="inventory-item-"][data-test$="-img"]');
     // data-test="open-menu" is on the icon. The button on top of it receives the click.
     this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
     this.logoutLink = page.getByTestId('logout-sidebar-link');
@@ -41,6 +44,20 @@ export class InventoryPage {
   async productPrices(): Promise<number[]> {
     const texts = await this.prices.allTextContents();
     return texts.map((text) => Number(text.replace(/[^0-9.]/g, '')));
+  }
+
+  /** Image src attributes, top to bottom. problem_user points every src at the broken asset. */
+  async productImageSrcs(): Promise<string[]> {
+    return this.images.evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('src') ?? ''),
+    );
+  }
+
+  /** Image alt text, top to bottom. The names stay correct even when the src is broken. */
+  async productImageAlts(): Promise<string[]> {
+    return this.images.evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('alt') ?? ''),
+    );
   }
 
   async addProduct(slug: string): Promise<void> {

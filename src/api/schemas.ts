@@ -30,6 +30,13 @@ export const authTokenSchema = z.object({
   token: z.string().min(1),
 });
 
+/** GET /booking returns ids, not full booking bodies. */
+export const bookingIdSchema = z.object({
+  bookingid: z.number().int().positive(),
+});
+
+export const bookingIdListSchema = z.array(bookingIdSchema);
+
 export type Booking = z.infer<typeof bookingSchema>;
 export type CreateBookingResponse = z.infer<typeof createBookingResponseSchema>;
 

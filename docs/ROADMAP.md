@@ -36,7 +36,7 @@ v1 uses `npx playwright install --with-deps` on the GitHub runner instead. That 
 
 When the suite is too slow for one machine, split it with Playwright's `--shard=1/4` flag. Each shard is a matrix job in GitHub Actions. Each job uploads a blob report. A final job runs `playwright merge-reports` and publishes one HTML report to Pages.
 
-v1 has 22 cases and finishes on one runner with two workers. Sharding would add merge logic before there is a speed problem. I would do it when a third app, or the visual tests, push the run past about ten minutes.
+v1 has 28 cases and finishes on one runner with two workers. Sharding would add merge logic before there is a speed problem. I would do it when a third app, or the visual tests, push the run past about ten minutes.
 
 ## More apps
 

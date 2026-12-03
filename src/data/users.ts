@@ -1,8 +1,9 @@
 /**
  * Public SauceDemo accounts.
  * Every user on this practice site shares the same password.
- * performance_glitch_user is slow on purpose, and problem_user breaks the
- * UI on purpose, so the suite does not use them.
+ * performance_glitch_user is slow on purpose, so the suite does not use it.
+ * problem_user replaces every product photo with a broken image.
+ * Only the problem-user spec signs in as that account.
  */
 export const users = {
   standard: {
@@ -11,6 +12,10 @@ export const users = {
   },
   lockedOut: {
     username: 'locked_out_user',
+    password: 'secret_sauce',
+  },
+  problem: {
+    username: 'problem_user',
     password: 'secret_sauce',
   },
 } as const;
