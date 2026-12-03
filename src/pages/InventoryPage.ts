@@ -64,6 +64,11 @@ export class InventoryPage {
     await this.page.getByTestId(`add-to-cart-${slug}`).click();
   }
 
+  /** Opens the product page for one name in the list. */
+  async openProduct(name: string): Promise<void> {
+    await this.names.filter({ hasText: name }).click();
+  }
+
   /** The button that replaces Add to cart after the item is in the cart. */
   removeButton(slug: string): Locator {
     return this.page.getByTestId(`remove-${slug}`);
