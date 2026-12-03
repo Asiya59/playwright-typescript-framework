@@ -66,9 +66,29 @@ export class BookingClient {
     });
   }
 
+  /**
+   * PATCH with no Cookie header.
+   * Omitting the token is a different request from sending a wrong one.
+   */
+  partialUpdateBookingWithoutToken(id: number, patch: Partial<Booking>): Promise<APIResponse> {
+    return this.request.patch(`/booking/${id}`, {
+      headers: jsonHeaders,
+      data: patch,
+      timeout: this.timeout,
+    });
+  }
+
   deleteBooking(id: number, token: string): Promise<APIResponse> {
     return this.request.delete(`/booking/${id}`, {
       headers: this.withToken(token),
+      timeout: this.timeout,
+    });
+  }
+
+  /** DELETE with no Cookie header. */
+  deleteBookingWithoutToken(id: number): Promise<APIResponse> {
+    return this.request.delete(`/booking/${id}`, {
+      headers: { Accept: 'application/json' },
       timeout: this.timeout,
     });
   }
