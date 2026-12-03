@@ -50,6 +50,18 @@ export class BookingClient {
   }
 
   /**
+   * GET /booking?checkin=&checkout=
+   * Returns booking ids. The test decides which dates count as a match.
+   */
+  findBookingsByDate(checkin: string, checkout: string): Promise<APIResponse> {
+    return this.request.get('/booking', {
+      headers: { Accept: 'application/json' },
+      params: { checkin, checkout },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * GET /booking with optional name filters.
    * The API matches the full name, and the match is case-sensitive.
    * An empty filter list returns every booking id.
