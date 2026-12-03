@@ -11,8 +11,13 @@ export class CheckoutPage {
   readonly postalCodeInput: Locator;
   readonly continueButton: Locator;
   readonly finishButton: Locator;
+  readonly cancelButton: Locator;
   readonly error: Locator;
+  readonly paymentInfo: Locator;
+  readonly shippingInfo: Locator;
   readonly itemTotal: Locator;
+  readonly tax: Locator;
+  readonly orderTotal: Locator;
   readonly completeHeader: Locator;
 
   constructor(private readonly page: Page) {
@@ -22,9 +27,19 @@ export class CheckoutPage {
     this.postalCodeInput = page.getByTestId('postalCode');
     this.continueButton = page.getByTestId('continue');
     this.finishButton = page.getByTestId('finish');
+    this.cancelButton = page.getByTestId('cancel');
     this.error = page.getByTestId('error');
+    this.paymentInfo = page.getByTestId('payment-info-value');
+    this.shippingInfo = page.getByTestId('shipping-info-value');
     this.itemTotal = page.getByTestId('subtotal-label');
+    this.tax = page.getByTestId('tax-label');
+    this.orderTotal = page.getByTestId('total-label');
     this.completeHeader = page.getByTestId('complete-header');
+  }
+
+  /** The catalog price shown on a line in the overview. */
+  linePrice(label: string): Locator {
+    return this.page.getByTestId('inventory-item-price').filter({ hasText: label });
   }
 
   item(name: string): Locator {
@@ -43,5 +58,9 @@ export class CheckoutPage {
 
   async finish(): Promise<void> {
     await this.finishButton.click();
+  }
+
+  async cancel(): Promise<void> {
+    await this.cancelButton.click();
   }
 }
