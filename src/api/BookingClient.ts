@@ -42,6 +42,19 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /booking with a caller-supplied body.
+   * A string is sent unchanged, so a test can pass text that is not JSON.
+   * An object is serialized as JSON, the same way createBooking does.
+   */
+  postBookingBody(body: string | Record<string, unknown>): Promise<APIResponse> {
+    return this.request.post('/booking', {
+      headers: jsonHeaders,
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   getBooking(id: number): Promise<APIResponse> {
     return this.request.get(`/booking/${id}`, {
       headers: { Accept: 'application/json' },
