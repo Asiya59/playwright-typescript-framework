@@ -103,6 +103,22 @@ export class BookingClient {
     });
   }
 
+  /**
+   * PUT /booking/:id with a caller-supplied body.
+   * A test can send a body that is not a full booking. PATCH is the partial update.
+   */
+  replaceBookingBody(
+    id: number,
+    body: Record<string, unknown>,
+    token: string,
+  ): Promise<APIResponse> {
+    return this.request.put(`/booking/${id}`, {
+      headers: this.withToken(token),
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   /** PATCH sends only the fields that should change. */
   partialUpdateBooking(id: number, patch: Partial<Booking>, token: string): Promise<APIResponse> {
     return this.request.patch(`/booking/${id}`, {
