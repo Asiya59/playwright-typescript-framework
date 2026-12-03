@@ -44,3 +44,13 @@ export const namesZtoA = [...namesAtoZ].reverse();
 export const pricesLowToHigh = [7.99, 9.99, 15.99, 15.99, 29.99, 49.99] as const;
 
 export const pricesHighToLow = [49.99, 29.99, 15.99, 15.99, 9.99, 7.99] as const;
+
+export const boltShirt = {
+  slug: 'sauce-labs-bolt-t-shirt',
+  name: 'Sauce Labs Bolt T-Shirt',
+} as const;
+
+export const onesie = {
+  slug: 'sauce-labs-onesie',
+  name: 'Sauce Labs Onesie',
+} as const;
