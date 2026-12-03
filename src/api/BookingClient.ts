@@ -49,6 +49,27 @@ export class BookingClient {
     });
   }
 
+  /**
+   * GET /booking with optional name filters.
+   * The API matches the full name, and the match is case-sensitive.
+   * An empty filter list returns every booking id.
+   */
+  getBookingIds(filters: { firstname?: string; lastname?: string } = {}): Promise<APIResponse> {
+    const params: Record<string, string> = {};
+    if (filters.firstname !== undefined) {
+      params.firstname = filters.firstname;
+    }
+    if (filters.lastname !== undefined) {
+      params.lastname = filters.lastname;
+    }
+
+    return this.request.get('/booking', {
+      headers: { Accept: 'application/json' },
+      params,
+      timeout: this.timeout,
+    });
+  }
+
   updateBooking(id: number, booking: Booking, token: string): Promise<APIResponse> {
     return this.request.put(`/booking/${id}`, {
       headers: this.withToken(token),
