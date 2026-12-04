@@ -9,12 +9,15 @@ export class ProductPage {
   readonly name: Locator;
   readonly description: Locator;
   readonly price: Locator;
+  readonly image: Locator;
   readonly backButton: Locator;
 
   constructor(private readonly page: Page) {
     this.name = page.getByTestId('inventory-item-name');
     this.description = page.getByTestId('inventory-item-desc');
     this.price = page.getByTestId('inventory-item-price');
+    // The list page uses inventory-item-<slug>-img. This page uses item-<slug>-img.
+    this.image = page.locator('img[data-test^="item-"][data-test$="-img"]');
     this.backButton = page.getByTestId('back-to-products');
   }
 

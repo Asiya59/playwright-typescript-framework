@@ -11,6 +11,8 @@ export class InventoryPage {
   readonly sortSelect: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
+  /** The menu icon. visual_user adds the visual_failure class. The click goes to the button. */
+  readonly menuIcon: Locator;
   private readonly names: Locator;
   private readonly prices: Locator;
   private readonly images: Locator;
@@ -27,6 +29,7 @@ export class InventoryPage {
     // Each product img has its own data-test, ending in "-img".
     this.images = page.locator('img[data-test^="inventory-item-"][data-test$="-img"]');
     // data-test="open-menu" is on the icon. The button on top of it receives the click.
+    this.menuIcon = page.getByTestId('open-menu');
     this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
     this.logoutLink = page.getByTestId('logout-sidebar-link');
   }
