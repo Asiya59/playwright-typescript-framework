@@ -1,7 +1,9 @@
 /**
  * Public SauceDemo accounts.
  * Every user on this practice site shares the same password.
- * performance_glitch_user is slow on purpose, so the suite does not use it.
+ * performance_glitch_user can sign in. The inventory page blocks the main thread
+ * for about five seconds before the products are painted. The catalog is the normal one.
+ * Only the glitch-user spec signs in as that account.
  * problem_user replaces every product photo with a broken image.
  * Only the problem-user spec signs in as that account.
  * error_user can sign in. Its sort control reports a failure instead of reordering.
@@ -17,6 +19,10 @@ export const users = {
   },
   lockedOut: {
     username: 'locked_out_user',
+    password: 'secret_sauce',
+  },
+  glitch: {
+    username: 'performance_glitch_user',
     password: 'secret_sauce',
   },
   problem: {
