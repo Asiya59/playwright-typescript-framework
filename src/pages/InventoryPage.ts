@@ -18,6 +18,7 @@ export class InventoryPage {
   private readonly images: Locator;
   private readonly openMenuButton: Locator;
   private readonly logoutLink: Locator;
+  private readonly resetLink: Locator;
 
   constructor(private readonly page: Page) {
     this.title = page.getByTestId('title');
@@ -32,6 +33,7 @@ export class InventoryPage {
     this.menuIcon = page.getByTestId('open-menu');
     this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
     this.logoutLink = page.getByTestId('logout-sidebar-link');
+    this.resetLink = page.getByTestId('reset-sidebar-link');
   }
 
   async sortBy(order: SortOrder): Promise<void> {
@@ -89,5 +91,16 @@ export class InventoryPage {
   async logout(): Promise<void> {
     await this.openMenuButton.click();
     await this.logoutLink.click();
+  }
+
+  /**
+   * Opens the menu, clicks Reset App State, then closes the menu.
+   * Reset clears the saved cart. It does not change the sort the shopper picked.
+   * Escape is the stable close. The Close button is still moving after the click.
+   */
+  async resetAppState(): Promise<void> {
+    await this.openMenuButton.click();
+    await this.resetLink.click();
+    await this.page.keyboard.press('Escape');
   }
 }
