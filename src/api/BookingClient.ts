@@ -63,6 +63,17 @@ export class BookingClient {
   }
 
   /**
+   * GET /booking/:id with an explicit Accept value.
+   * getBooking always asks for JSON. A test that varies the header uses this.
+   */
+  getBookingAccepting(id: number, accept: string): Promise<APIResponse> {
+    return this.request.get(`/booking/${id}`, {
+      headers: { Accept: accept },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * GET /booking?checkin=&checkout=
    * Returns booking ids. The test decides which dates count as a match.
    */
