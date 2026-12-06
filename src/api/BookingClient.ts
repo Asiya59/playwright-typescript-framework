@@ -140,6 +140,46 @@ export class BookingClient {
   }
 
   /**
+   * PATCH with HTTP Basic credentials instead of the token cookie.
+   * The demo admin is accepted this way. A Bearer token is not.
+   */
+  partialUpdateBookingWithBasicAuth(
+    id: number,
+    patch: Partial<Booking>,
+    username: string,
+    password: string,
+  ): Promise<APIResponse> {
+    const encoded = btoa(`${username}:${password}`);
+    return this.request.patch(`/booking/${id}`, {
+      headers: {
+        ...jsonHeaders,
+        Authorization: `Basic ${encoded}`,
+      },
+      data: patch,
+      timeout: this.timeout,
+    });
+  }
+
+  /**
+   * PATCH with Authorization: Bearer.
+   * The token from POST /auth is a cookie value. Sending it as a Bearer token is refused.
+   */
+  partialUpdateBookingWithBearer(
+    id: number,
+    patch: Partial<Booking>,
+    token: string,
+  ): Promise<APIResponse> {
+    return this.request.patch(`/booking/${id}`, {
+      headers: {
+        ...jsonHeaders,
+        Authorization: `Bearer ${token}`,
+      },
+      data: patch,
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * PATCH with no Cookie header.
    * Omitting the token is a different request from sending a wrong one.
    */
