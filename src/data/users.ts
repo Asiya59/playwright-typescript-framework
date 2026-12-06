@@ -5,7 +5,10 @@
  * for about five seconds before the products are painted. The catalog is the normal one.
  * Only the glitch-user spec signs in as that account.
  * problem_user replaces every product photo with a broken image.
- * Only the problem-user spec signs in as that account.
+ * On checkout, keystrokes in the last name field do not stay there.
+ * Each character is written into the first name, and the last name stays empty,
+ * so the form still asks for a last name.
+ * Only the problem-user and problem-checkout specs sign in as that account.
  * error_user can sign in. Its sort control reports a failure instead of reordering.
  * Only the error-user spec signs in as that account.
  * visual_user can sign in. The backpack photo on the list is the broken image,
