@@ -10,7 +10,9 @@
  * so the form still asks for a last name.
  * Only the problem-user and problem-checkout specs sign in as that account.
  * error_user can sign in. Its sort control reports a failure instead of reordering.
- * Only the error-user spec signs in as that account.
+ * Remove on the product list throws, and the item stays in the cart.
+ * Remove on the cart page still works.
+ * Only the error-user and error-user-remove specs sign in as that account.
  * visual_user can sign in. The backpack photo on the list is the broken image,
  * and the menu icon is marked visual_failure. The product page still shows the real photo.
  * Only the visual-user spec signs in as that account.
