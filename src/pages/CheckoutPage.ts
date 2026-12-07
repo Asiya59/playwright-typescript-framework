@@ -19,6 +19,8 @@ export class CheckoutPage {
   readonly tax: Locator;
   readonly orderTotal: Locator;
   readonly completeHeader: Locator;
+  readonly completeText: Locator;
+  readonly backHomeButton: Locator;
 
   constructor(private readonly page: Page) {
     // These three ids are camelCase on the live site (firstName, not first-name).
@@ -35,6 +37,9 @@ export class CheckoutPage {
     this.tax = page.getByTestId('tax-label');
     this.orderTotal = page.getByTestId('total-label');
     this.completeHeader = page.getByTestId('complete-header');
+    this.completeText = page.getByTestId('complete-text');
+    // Same id as the product page's back button. On the confirmation screen it says Back Home.
+    this.backHomeButton = page.getByTestId('back-to-products');
   }
 
   /** The catalog price shown on a line in the overview. */
@@ -62,5 +67,10 @@ export class CheckoutPage {
 
   async cancel(): Promise<void> {
     await this.cancelButton.click();
+  }
+
+  /** Leaves the confirmation screen for the product list. */
+  async backHome(): Promise<void> {
+    await this.backHomeButton.click();
   }
 }
