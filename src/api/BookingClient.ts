@@ -26,6 +26,16 @@ export class BookingClient {
     };
   }
 
+  /**
+   * GET /ping.
+   * The body and status are left to the test. This call does not send an auth cookie.
+   */
+  ping(): Promise<APIResponse> {
+    return this.request.get('/ping', {
+      timeout: this.timeout,
+    });
+  }
+
   auth(username: string, password: string): Promise<APIResponse> {
     return this.request.post('/auth', {
       headers: jsonHeaders,
