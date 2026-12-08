@@ -44,6 +44,18 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /auth with a caller-supplied body.
+   * auth() always sends both fields. A test can omit one, or send them empty.
+   */
+  postAuthBody(body: Record<string, unknown>): Promise<APIResponse> {
+    return this.request.post('/auth', {
+      headers: jsonHeaders,
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   createBooking(booking: Booking): Promise<APIResponse> {
     return this.request.post('/booking', {
       headers: jsonHeaders,
