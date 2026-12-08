@@ -150,6 +150,19 @@ export class BookingClient {
   }
 
   /**
+   * PATCH /booking/:id with a caller-supplied body.
+   * partialUpdateBooking types the body as Partial<Booking>, so a stay must
+   * include both days. A test can send a date object that is missing checkout.
+   */
+  patchBookingBody(id: number, body: Record<string, unknown>, token: string): Promise<APIResponse> {
+    return this.request.patch(`/booking/${id}`, {
+      headers: this.withToken(token),
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * PATCH with HTTP Basic credentials instead of the token cookie.
    * The demo admin is accepted this way. A Bearer token is not.
    */
