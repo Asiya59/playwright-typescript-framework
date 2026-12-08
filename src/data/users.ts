@@ -15,7 +15,9 @@
  * Only the error-user and error-user-remove specs sign in as that account.
  * visual_user can sign in. The backpack photo on the list is the broken image,
  * and the menu icon is marked visual_failure. The product page still shows the real photo.
- * Only the visual-user spec signs in as that account.
+ * The visual-user spec is the one that checks those photos.
+ * The cart-handoff spec also signs in as visual_user, after standard_user logs out,
+ * to show the cart stays in the browser. It does not check the photos.
  */
 export const users = {
   standard: {
