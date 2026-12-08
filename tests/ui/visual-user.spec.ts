@@ -28,6 +28,9 @@ test.describe('visual user', { tag: ['@ui', '@regression'] }, () => {
 
     await inventoryPage.openProduct(backpack.name);
 
+    // The item URL updates before the list unmounts. The back button exists only
+    // on the item page, so the name below is the one name on that page.
+    await expect(productPage.backButton).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`/inventory-item\\.html\\?id=${backpack.id}`));
     await expect(productPage.name).toHaveText(backpack.name);
     await expect(productPage.description).toHaveText(backpack.description);
