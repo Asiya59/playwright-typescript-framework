@@ -21,6 +21,7 @@ export class CheckoutPage {
   readonly completeHeader: Locator;
   readonly completeText: Locator;
   readonly backHomeButton: Locator;
+  readonly itemNames: Locator;
 
   constructor(private readonly page: Page) {
     // These three ids are camelCase on the live site (firstName, not first-name).
@@ -40,6 +41,7 @@ export class CheckoutPage {
     this.completeText = page.getByTestId('complete-text');
     // Same id as the product page's back button. On the confirmation screen it says Back Home.
     this.backHomeButton = page.getByTestId('back-to-products');
+    this.itemNames = page.getByTestId('inventory-item-name');
   }
 
   /** The catalog price shown on a line in the overview. */
@@ -48,7 +50,7 @@ export class CheckoutPage {
   }
 
   item(name: string): Locator {
-    return this.page.getByTestId('inventory-item-name').filter({ hasText: name });
+    return this.itemNames.filter({ hasText: name });
   }
 
   async fillCustomer(customer: Customer): Promise<void> {
