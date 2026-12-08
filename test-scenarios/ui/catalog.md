@@ -1,0 +1,111 @@
+# Product catalog
+
+[Catalog](../README.md)
+
+A signed-in shopper sorts the SauceDemo product list, opens a product, and steps through the catalog slider. One case checks that leaving a product drops the sort the shopper just chose.
+
+|            |                                                                                                                                                                                                                                                          |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App        | [SauceDemo](https://www.saucedemo.com)                                                                                                                                                                                                                   |
+| Role       | Shopper, already signed in as `standard_user`                                                                                                                                                                                                            |
+| Specs      | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts), [`product-details.spec.ts`](../../tests/ui/product-details.spec.ts), [`sort-return.spec.ts`](../../tests/ui/sort-return.spec.ts), [`catalog-slider.spec.ts`](../../tests/ui/catalog-slider.spec.ts) |
+| Runs on    | Chromium, Firefox, and WebKit                                                                                                                                                                                                                            |
+| Stories    | 4                                                                                                                                                                                                                                                        |
+| Test cases | 7                                                                                                                                                                                                                                                        |
+
+The six products, in name order from A to Z:
+
+1. Sauce Labs Backpack
+2. Sauce Labs Bike Light
+3. Sauce Labs Bolt T-Shirt
+4. Sauce Labs Fleece Jacket
+5. Sauce Labs Onesie
+6. Test.allTheThings() T-Shirt (Red)
+
+Z to A is that list reversed. Prices from low to high are 7.99, 9.99, 15.99, 15.99, 29.99, 49.99. High to low is that list reversed. The two shirts both cost 15.99, so a price sort does not assert which shirt comes first.
+
+## US-UI-CATALOG-01 Sort the product list
+
+As a shopper,
+I want to sort the products by name or by price,
+so that I can find an item without scanning the default list.
+
+### Acceptance criteria
+
+1. **Given** I am on the products page, **when** I sort Z to A and then A to Z, **then** the names are the A-to-Z list above. The list already starts in A-to-Z order, so the test changes the sort and changes it back.
+2. **Given** I am on the products page, **when** I sort Z to A, **then** the names are the A-to-Z list reversed.
+3. **Given** I am on the products page, **when** I sort price low to high, **then** the prices are 7.99, 9.99, 15.99, 15.99, 29.99, 49.99.
+4. **Given** I am on the products page, **when** I sort price high to low, **then** the prices are 49.99, 29.99, 15.99, 15.99, 9.99, 7.99.
+
+### Test cases
+
+| ID                | Title                                    | Type     | Priority | Preconditions                   | Steps                                              | Expected result                                          | Automated | Spec                                                                                           |
+| ----------------- | ---------------------------------------- | -------- | -------- | ------------------------------- | -------------------------------------------------- | -------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| TC-UI-CATALOG-001 | Sorts products by name from A to Z       | Positive | High     | Signed in on `/inventory.html`. | 1. Sort by name Z to A.<br>2. Sort by name A to Z. | The product names equal the A-to-Z list in this feature. | Yes       | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts) `sorts products by name from A to Z`       |
+| TC-UI-CATALOG-002 | Sorts products by name from Z to A       | Positive | High     | Signed in on `/inventory.html`. | 1. Sort by name Z to A.                            | The product names equal the A-to-Z list reversed.        | Yes       | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts) `sorts products by name from Z to A`       |
+| TC-UI-CATALOG-003 | Sorts products by price from low to high | Positive | High     | Signed in on `/inventory.html`. | 1. Sort by price low to high.                      | The prices are 7.99, 9.99, 15.99, 15.99, 29.99, 49.99.   | Yes       | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts) `sorts products by price from low to high` |
+| TC-UI-CATALOG-004 | Sorts products by price from high to low | Positive | High     | Signed in on `/inventory.html`. | 1. Sort by price high to low.                      | The prices are 49.99, 29.99, 15.99, 15.99, 9.99, 7.99.   | Yes       | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts) `sorts products by price from high to low` |
+
+## US-UI-CATALOG-02 Open a product and add it from that page
+
+As a shopper,
+I want to open a product, read it, and add it from that page,
+so that I can decide before it goes into the cart.
+
+### Acceptance criteria
+
+1. **Given** I am on the products page, **when** I open the Sauce Labs Backpack, **then** I am on `/inventory-item.html?id=4` and the name, description, and price match the catalog.
+2. **When** I add it to the cart, **then** the button becomes Remove and the cart badge is 1.
+3. **When** I go back to the products page, **then** that item still shows Remove, and the cart lists the backpack.
+
+The backpack price is $29.99. The description is "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection."
+
+### Test cases
+
+| ID                | Title                                         | Type     | Priority | Preconditions                                      | Steps                                                                                                  | Expected result                                                                                                                                                                                                                                                                                              | Automated | Spec                                                                                                                |
+| ----------------- | --------------------------------------------- | -------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------- |
+| TC-UI-CATALOG-005 | Opens the backpack and adds it from that page | Positive | High     | Signed in on `/inventory.html`. The cart is empty. | 1. Open Sauce Labs Backpack.<br>2. Add it to the cart.<br>3. Go back to products.<br>4. Open the cart. | The item page shows the back button, URL id 4, the backpack name, the description above, and $29.99. After adding, Remove is visible and the badge is 1. Back on the list, the URL is `/inventory.html`, the heading is "Products", and Remove is still on the backpack. The cart shows Sauce Labs Backpack. | Yes       | [`product-details.spec.ts`](../../tests/ui/product-details.spec.ts) `opens the backpack and adds it from that page` |
+
+## US-UI-CATALOG-03 Drop the price sort when a product is closed
+
+As a shopper,
+I want to know whether my sort is still applied after I open a product and come back,
+so that the list I return to is not a surprise.
+
+### Acceptance criteria
+
+1. **Given** I sorted by price high to low, **when** I open the first product (the fleece jacket, $49.99) and go back to products, **then** the sort control is back to A to Z and the names are the A-to-Z list.
+
+This is how SauceDemo behaves today. The test locks that reset.
+
+### Test cases
+
+| ID                | Title                                                     | Type | Priority | Preconditions                   | Steps                                                                                         | Expected result                                                                                                                                                                                                                                                                         | Automated | Spec                                                                                                                    |
+| ----------------- | --------------------------------------------------------- | ---- | -------- | ------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| TC-UI-CATALOG-006 | Restores name order after a price sort and a product page | Edge | Medium   | Signed in on `/inventory.html`. | 1. Sort by price high to low.<br>2. Open Sauce Labs Fleece Jacket.<br>3. Go back to products. | After the sort, the control value is `hilo` and the prices are high to low. The item page shows the back button, an item URL, the fleece name, and $49.99. After going back, the URL is `/inventory.html`, the heading is "Products", the sort value is `az`, and the names are A to Z. | Yes       | [`sort-return.spec.ts`](../../tests/ui/sort-return.spec.ts) `restores name order after a price sort and a product page` |
+
+## US-UI-CATALOG-04 Step through the catalog slider
+
+As a shopper,
+I want each dot on the catalog slider to show one product,
+so that I can browse the carousel one item at a time.
+
+### Acceptance criteria
+
+1. **Given** I am on the products page, **when** I open the catalog slider, **then** the URL is `/dynamic-catalog-slider.html` and the menu is hidden from assistive tech (`aria-hidden="true"`).
+2. **When** I click each dot in order, **then** that dot is active and the name and price match the slide list below.
+
+The slide order is not A to Z and it is not by price:
+
+1. Sauce Labs Bike Light — $9.99
+2. Sauce Labs Bolt T-Shirt — $15.99
+3. Sauce Labs Onesie — $7.99
+4. Test.allTheThings() T-Shirt (Red) — $15.99
+5. Sauce Labs Backpack — $29.99
+6. Sauce Labs Fleece Jacket — $49.99
+
+### Test cases
+
+| ID                | Title                     | Type     | Priority | Preconditions                   | Steps                                                                | Expected result                                                                                                                                                | Automated | Spec                                                                                          |
+| ----------------- | ------------------------- | -------- | -------- | ------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------- |
+| TC-UI-CATALOG-007 | Shows one product per dot | Positive | Medium   | Signed in on `/inventory.html`. | 1. Open the catalog slider.<br>2. Click each dot from first to last. | The URL is `/dynamic-catalog-slider.html` and the menu has `aria-hidden="true"`. Each dot becomes active and shows the name and price in the slide list above. | Yes       | [`catalog-slider.spec.ts`](../../tests/ui/catalog-slider.spec.ts) `shows one product per dot` |

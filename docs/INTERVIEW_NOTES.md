@@ -2,11 +2,11 @@
 
 Read this the night before a demo. The words are short on purpose, so you can say them out loud.
 
-The suite has 28 test cases. Nineteen of them drive SauceDemo in a browser. Nine of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit.
+The suite has 60 test cases. Thirty-five of them drive SauceDemo in a browser. Twenty-five of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit. The readable catalog is [test-scenarios](../test-scenarios/README.md): feature, user story, test case.
 
 ## How to demo it in five minutes
 
-1. Open the project and show the folder list. Say: pages, API client, fixtures, specs, config, workflow.
+1. Open the project and show the folder list. Say: pages, API client, fixtures, specs, config, workflow. If they ask what is covered, open `test-scenarios/README.md` instead of scrolling the spec folder.
 2. Open `tests/ui/checkout.spec.ts`. Walk one happy path: add a bag, fill the form, finish, see the thank-you text. If they ask about the price, open [US-01](user-stories/checkout-order-total.md) and `tests/ui/order-total.spec.ts`. That story checks the 8% tax, a two-item total, and both cancel paths.
 3. Open `src/pages/CheckoutPage.ts`. Point out that the page object clicks and fills. The spec file is where the expected text lives.
 4. Open `tests/api/bookings.spec.ts` and `src/api/schemas.ts`. Show a create call, then the Zod check, then the odd status code (create is 200, delete is 201).
@@ -33,7 +33,7 @@ SauceDemo publishes stable `data-test` attributes. Playwright's default test id 
 
 A few ids are not kebab-case. The checkout fields are `firstName`, `lastName`, and `postalCode`. The menu icon has `data-test="open-menu"`, but the real button sits on top of that image, so logout clicks `getByRole('button', { name: 'Open Menu' })`. Use the accessible name when the test id is on the wrong element.
 
-We do not use `performance_glitch_user` or `problem_user`. Those accounts are broken on purpose. They would make the suite slow or flaky, and a flaky demo is worse than a smaller suite.
+The standard shopper tests use `standard_user` only. `performance_glitch_user`, `problem_user`, `error_user`, and `visual_user` are broken on purpose, so they have their own specs. Those specs lock the known defect. They are not part of `@smoke`. See [Special accounts](../test-scenarios/ui/special-accounts.md).
 
 ## Why fixtures
 
@@ -117,7 +117,7 @@ Retries are 2 on CI and 0 on your laptop. Locally you want the first failure, so
 - Each UI test gets a new browser context. Tests do not share a cart.
 - API tests build their own bookings and delete them afterwards.
 - Workers on CI are capped at 2 so we do not hammer the public API.
-- The slow and broken SauceDemo users are not used.
+- The slow and broken SauceDemo users are not mixed into the standard shopper tests. They have their own specs. The glitch-user spec waits for the slow catalog instead of sleeping.
 
 ## Questions you may be asked
 

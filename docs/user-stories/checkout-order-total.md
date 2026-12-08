@@ -1,8 +1,10 @@
 # US-01: Review the order total before paying
 
+Catalog ID: [US-UI-CHECKOUT-03](../../test-scenarios/ui/checkout.md). This page keeps the pricing rules and the worked examples. The test-case table for the whole suite, including these six cases, lives in [test scenarios](../../test-scenarios/README.md).
+
 |       |                                        |
 | ----- | -------------------------------------- |
-| Story | US-01                                  |
+| Story | US-01, also US-UI-CHECKOUT-03          |
 | App   | [SauceDemo](https://www.saucedemo.com) |
 | Role  | Shopper                                |
 | Spec  | `tests/ui/order-total.spec.ts`         |

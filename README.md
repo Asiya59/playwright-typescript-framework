@@ -10,18 +10,18 @@ Latest HTML report (after GitHub Pages is switched on): [asiya59.github.io/playw
 
 ## What the suite covers
 
-28 test cases. The 19 UI cases run on Chromium, Firefox, and WebKit. The 9 API cases run once, with no browser.
+60 test cases. The 35 UI cases run on Chromium, Firefox, and WebKit. The 25 API cases run once, with no browser. The full catalog, written as features, user stories, and test cases, is in [Test scenarios](test-scenarios/README.md).
 
-| Area        | Cases                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------ |
-| Login       | valid user, locked-out user, bad password, empty fields, logout                                        |
-| Catalog     | sort by name (A–Z and Z–A) and by price (low–high and high–low)                                        |
-| Cart        | add an item, remove it                                                                                 |
-| Checkout    | full purchase, and the three required-field errors                                                     |
-| Order total | one item, two items, tax, remove an item, blocked overview, both cancel paths                          |
-| API         | auth token, bad password, create, get, full update, partial update, delete, bad token, missing booking |
+| Area              | Cases |
+| ----------------- | ----: |
+| Login and session |     6 |
+| Catalog           |     7 |
+| Cart              |     6 |
+| Checkout          |    10 |
+| Special accounts  |     6 |
+| API               |    25 |
 
-The order-total row is [US-01](docs/user-stories/checkout-order-total.md): the shopper reviews item total, 8% tax, and the amount due before paying. Each acceptance criterion maps to a test title in `tests/ui/order-total.spec.ts`.
+The checkout count includes the order total. That story is [US-UI-CHECKOUT-03](test-scenarios/ui/checkout.md), also written up as [US-01](docs/user-stories/checkout-order-total.md): the shopper reviews item total, 8% tax, and the amount due before paying. Each acceptance criterion maps to a test title in `tests/ui/order-total.spec.ts`.
 
 API responses are checked with [Zod](https://zod.dev) schemas, not only status codes.
 
@@ -76,6 +76,7 @@ src/fixtures/test.ts       logged-in page, API client, auth token, booking
 src/data/                  demo users, catalog facts, tax rule, faker builders
 tests/ui/                  browser specs
 tests/api/                 API specs
+test-scenarios/            features, user stories, and every test case
 .github/workflows/ci.yml   lint, test, report artifact, Pages deploy
 docs/user-stories/         agile stories and acceptance criteria
 docs/INTERVIEW_NOTES.md    design choices and short answers
@@ -164,5 +165,6 @@ If the deploy job sits on "Waiting for review", open **Settings → Environments
 
 ## More detail
 
+- [Test scenarios](test-scenarios/README.md) — features, user stories, and a test case for every spec
 - [Interview notes](docs/INTERVIEW_NOTES.md) — why the design looks like this, and short answers to likely questions
 - [Roadmap](docs/ROADMAP.md) — accessibility, visual checks, contract tests, Docker, sharding, more apps
