@@ -1,0 +1,128 @@
+# Special accounts
+
+[Catalog](../README.md)
+
+SauceDemo ships a few accounts that are broken on purpose. These cases sign in as those accounts and lock the defect the demo shows today. They are not part of `@smoke`. The standard shopper tests stay on `standard_user`.
+
+If Sauce Labs fixes one of these defects, the matching test will fail. That failure is the signal. It is not a flake.
+
+|            |                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App        | [SauceDemo](https://www.saucedemo.com)                                                                                                                                                                                                                                                                                                                                                             |
+| Role       | Shopper on a known-bad demo account                                                                                                                                                                                                                                                                                                                                                                |
+| Password   | `secret_sauce` for every account                                                                                                                                                                                                                                                                                                                                                                   |
+| Specs      | [`error-user.spec.ts`](../../tests/ui/error-user.spec.ts), [`error-user-remove.spec.ts`](../../tests/ui/error-user-remove.spec.ts), [`glitch-user.spec.ts`](../../tests/ui/glitch-user.spec.ts), [`problem-user.spec.ts`](../../tests/ui/problem-user.spec.ts), [`problem-checkout.spec.ts`](../../tests/ui/problem-checkout.spec.ts), [`visual-user.spec.ts`](../../tests/ui/visual-user.spec.ts) |
+| Runs on    | Chromium, Firefox, and WebKit                                                                                                                                                                                                                                                                                                                                                                      |
+| Stories    | 6                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Test cases | 6                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+`visual_user` is also used in [TC-UI-CART-005](cart.md), after `standard_user` logs out, to show the cart stays in the browser. That case does not check the photos.
+
+## US-UI-ACCOUNT-01 Hear that sorting failed
+
+As a shopper signed in as `error_user`,
+I want the sort control to tell me it failed,
+so that I know the product list did not change.
+
+### Acceptance criteria
+
+1. **Given** I am on the products page and the names are A to Z, **when** I sort by price low to high, **then** an alert says "Sorting is broken! This error has been reported to Backtrace.", the sort control stays on A to Z, and the names do not move.
+
+### Test cases
+
+| ID                | Title                                               | Type     | Priority | Preconditions                 | Steps                                                                             | Expected result                                                                                                                                                                                                             | Automated | Spec                                                                                                            |
+| ----------------- | --------------------------------------------------- | -------- | -------- | ----------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------- |
+| TC-UI-ACCOUNT-001 | Reports a failure and does not reorder the products | Negative | Medium   | The shopper is not signed in. | 1. Sign in as `error_user`.<br>2. Sort by price low to high and accept the alert. | The products page opens and the heading is "Products". The names are A to Z before and after the sort. The alert text is "Sorting is broken! This error has been reported to Backtrace." The sort control value stays `az`. | Yes       | [`error-user.spec.ts`](../../tests/ui/error-user.spec.ts) `reports a failure and does not reorder the products` |
+
+## US-UI-ACCOUNT-02 See a remove that does not remove
+
+As a shopper signed in as `error_user`,
+I want a failed remove on the product list to leave the cart alone,
+so that I can still remove the item from the cart page.
+
+### Acceptance criteria
+
+1. **Given** the cart contains the backpack and the bike light, **when** I click Remove on the bike light on the product list, **then** the page throws "Failed to remove item from cart." and both items stay.
+2. **When** I open the cart, **then** both products are listed.
+3. **When** I remove the backpack on the cart page, **then** only the bike light remains and the badge is 1.
+
+The sort defect is an alert. This one is an uncaught page error, and the click still returns.
+
+### Test cases
+
+| ID                | Title                                                        | Type     | Priority | Preconditions                 | Steps                                                                                                                                                                                             | Expected result                                                                                                                                                                                                                                                                                                        | Automated | Spec                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------ | -------- | -------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| TC-UI-ACCOUNT-002 | Leaves the product in the cart when remove fails on the list | Negative | Medium   | The shopper is not signed in. | 1. Sign in as `error_user`.<br>2. Add the backpack and the bike light.<br>3. Click Remove on the bike light on the product list.<br>4. Open the cart.<br>5. Remove the backpack on the cart page. | Sign-in reaches the products page. The badge is 2 after the adds. The list remove throws "Failed to remove item from cart." The badge stays 2 and both Remove buttons stay. The cart lists the backpack and then the bike light. Removing the backpack on the cart page leaves the bike light and sets the badge to 1. | Yes       | [`error-user-remove.spec.ts`](../../tests/ui/error-user-remove.spec.ts) `leaves the product in the cart when remove fails on the list` |
+
+## US-UI-ACCOUNT-03 Reach the catalog after the slow login
+
+As a shopper signed in as `performance_glitch_user`,
+I want the normal product list to show up after the slow login,
+so that I can still add an item once the page has painted.
+
+### Acceptance criteria
+
+1. **Given** I sign in as `performance_glitch_user`, **when** the inventory finishes painting, **then** the heading is "Products" and the names are the standard A-to-Z list.
+2. **When** I add the backpack, **then** the badge is 1 and the cart lists that backpack.
+
+The inventory render blocks the main thread for about five seconds. The test waits up to 20 seconds for the URL, the heading, and the names. It does not sleep for a fixed time.
+
+### Test cases
+
+| ID                | Title                                           | Type | Priority | Preconditions                 | Steps                                                                                                                         | Expected result                                                                                                                                                                                                                            | Automated | Spec                                                                                                          |
+| ----------------- | ----------------------------------------------- | ---- | -------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------- |
+| TC-UI-ACCOUNT-003 | Shows the standard catalog after the slow login | Edge | Medium   | The shopper is not signed in. | 1. Sign in as `performance_glitch_user`.<br>2. Wait for the products page to paint.<br>3. Add the backpack and open the cart. | The URL becomes `/inventory.html`, the heading is "Products", and the names are A to Z. The badge is 1 and Remove is visible on the backpack. The cart URL is `/cart.html`, the heading is "Your Cart", and the only line is the backpack. | Yes       | [`glitch-user.spec.ts`](../../tests/ui/glitch-user.spec.ts) `shows the standard catalog after the slow login` |
+
+## US-UI-ACCOUNT-04 See the broken product photos
+
+As a shopper signed in as `problem_user`,
+I want the broken images to be obvious,
+so that a fix to the photos is visible in this suite.
+
+### Acceptance criteria
+
+1. **Given** I sign in as `problem_user`, **when** the product list loads, **then** every image alt is still the real product name, in A-to-Z order, and every image source is the same broken file (the path contains `sl-404`).
+
+### Test cases
+
+| ID                | Title                                   | Type     | Priority | Preconditions                 | Steps                                                                                    | Expected result                                                                                                                                                                                                           | Automated | Spec                                                                                                    |
+| ----------------- | --------------------------------------- | -------- | -------- | ----------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
+| TC-UI-ACCOUNT-004 | Shows the broken image on every product | Negative | Medium   | The shopper is not signed in. | 1. Sign in as `problem_user`.<br>2. Read the image alts and sources on the product list. | The URL is `/inventory.html` and the heading is "Products". The six alts equal the A-to-Z product names. All six sources are the same URL, and that URL contains `sl-404`. The hash in the filename is allowed to change. | Yes       | [`problem-user.spec.ts`](../../tests/ui/problem-user.spec.ts) `shows the broken image on every product` |
+
+## US-UI-ACCOUNT-05 Be blocked when the last name will not stay in its field
+
+As a shopper signed in as `problem_user`,
+I want checkout to stop when the last name does not stay in the last-name field,
+so that I do not pay with a form the site itself rejects.
+
+### Acceptance criteria
+
+1. **Given** I am checking out with the backpack, and the first name is `Amy` and the postal code is `12345`, **when** I type `Zoe` into the last name one character at a time, **then** the last name is empty, the first name is only the last character `e`, and the postal code is unchanged.
+2. **When** I continue, **then** I stay on the customer form, I see "Error: Last Name is required", and no item total is shown.
+
+Each key is copied into the first name, so only the last character remains there. The test types one character at a time because filling the field in one shot is not what this defect does.
+
+### Test cases
+
+| ID                | Title                                                        | Type     | Priority | Preconditions                 | Steps                                                                                                                                                                                                                         | Expected result                                                                                                                                                                                                                                                                                                                                                                        | Automated | Spec                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------ | -------- | -------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| TC-UI-ACCOUNT-005 | Writes the last name into the first name and blocks checkout | Negative | High     | The shopper is not signed in. | 1. Sign in as `problem_user`.<br>2. Add the backpack and start checkout.<br>3. Fill the first name with `Amy` and the postal code with `12345`.<br>4. Type `Zoe` into the last name, one character at a time.<br>5. Continue. | Sign-in reaches the products page. Checkout is `/checkout-step-one.html`. Before the last name is typed, the first name is `Amy` and the postal code is `12345`. After typing, the last name is empty, the first name is `e`, and the postal code is still `12345`. Continue stays on the customer form, the error is "Error: Last Name is required", and the item total is not shown. | Yes       | [`problem-checkout.spec.ts`](../../tests/ui/problem-checkout.spec.ts) `writes the last name into the first name and blocks checkout` |
+
+## US-UI-ACCOUNT-06 See the one broken photo on the list
+
+As a shopper signed in as `visual_user`,
+I want only the backpack photo on the product list to be broken,
+so that this account is not confused with `problem_user`, which breaks every photo.
+
+### Acceptance criteria
+
+1. **Given** I sign in as `visual_user`, **when** the product list loads, **then** the menu icon is marked `visual_failure`, the alts are the real names, and only the first image (the backpack) contains `sl-404`.
+2. **When** I open the backpack, **then** the item page shows the real name, description, and price, and the photo source contains `sauce-backpack` and does not contain `sl-404`.
+
+The menu icon carries the marker. The button on top of it does not. The item page still serves the real backpack photo.
+
+### Test cases
+
+| ID                | Title                                              | Type     | Priority | Preconditions                 | Steps                                                                                                                             | Expected result                                                                                                                                                                                                                                                                                                                                                                        | Automated | Spec                                                                                                             |
+| ----------------- | -------------------------------------------------- | -------- | -------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| TC-UI-ACCOUNT-006 | Breaks only the backpack photo on the product list | Negative | Medium   | The shopper is not signed in. | 1. Sign in as `visual_user`.<br>2. Read the menu icon, the image alts, and the image sources.<br>3. Open the Sauce Labs Backpack. | The URL is `/inventory.html` and the heading is "Products". The menu icon's class contains `visual_failure`. The alts are the A-to-Z names. Exactly one source contains `sl-404`, and it is the first image. The item page shows the back button, URL id 4, the backpack name, description, and $29.99. The item image source contains `sauce-backpack` and does not contain `sl-404`. | Yes       | [`visual-user.spec.ts`](../../tests/ui/visual-user.spec.ts) `breaks only the backpack photo on the product list` |

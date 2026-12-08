@@ -1,0 +1,57 @@
+# Booking search
+
+[Catalog](../README.md)
+
+A caller looks up booking ids by guest name or by a stay-date window. Both filters are stricter than a typical search box.
+
+|            |                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| App        | [Restful Booker](https://restful-booker.herokuapp.com)                                                                               |
+| Role       | API client                                                                                                                           |
+| Specs      | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts), [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts) |
+| Runs on    | The `api` project. No browser.                                                                                                       |
+| Stories    | 2                                                                                                                                    |
+| Test cases | 2                                                                                                                                    |
+
+`GET /booking` returns a list of `{ "bookingid": <number> }`. Name filters are query parameters `firstname` and `lastname`. Date filters are `checkin` and `checkout`. Neither search needs a token. The bookings these tests create are deleted afterwards.
+
+## US-API-SEARCH-01 Find a booking by the guest name
+
+As an API client,
+I want a name search to return a booking only when the name matches exactly,
+so that a longer name or a different case does not return the wrong guest.
+
+### Acceptance criteria
+
+1. **Given** a booking whose first and last name are unique, **when** I search by that exact first and last name, **then** the list is only that booking id.
+2. **When** I search by that first name alone, **then** the list is still only that id.
+3. **When** I search by that first name plus one extra character, with the same last name, **then** the list is empty.
+4. **When** I search by the same letters in lower case, **then** the list is empty.
+
+The match is the full string, and it is case-sensitive. The names look like `Filter<10 letters or digits>` and `Guest<the same suffix>`, so this test does not collide with other bookings on the public API, and the lower-case step is a real mismatch.
+
+### Test cases
+
+| ID                | Title                                                    | Type     | Priority | Preconditions                                                                | Steps                                                                                                                                                                                                                                                                                                                                | Expected result                                                                                                                                                                                                        | Automated | Spec                                                                                                                          |
+| ----------------- | -------------------------------------------------------- | -------- | -------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| TC-API-SEARCH-001 | Finds a booking only when the guest name matches exactly | Positive | High     | A demo admin token is available, used only to delete the booking afterwards. | 1. Create a booking with a unique mixed-case first and last name.<br>2. `GET /booking` with that exact first and last name.<br>3. `GET /booking` with that first name only.<br>4. `GET /booking` with the first name plus `x`, and the same last name.<br>5. `GET /booking` with both names in lower case.<br>6. Delete the booking. | Create is status 200. Steps 2 and 3 are status 200 and JSON, and the id list is exactly that one booking id. Step 2's content type contains `application/json`. Steps 4 and 5 are status 200 and the id list is empty. | Yes       | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts) `finds a booking only when the guest name matches exactly` |
+
+## US-API-SEARCH-02 Find a booking by the stay dates
+
+As an API client,
+I want a date search to return a stay only when it sits strictly inside the window,
+so that a window copied from the stay itself is not treated as a match.
+
+### Acceptance criteria
+
+1. **Given** a stay from `2088-04-16` to `2088-04-19`, **when** I search from `2088-04-15` to `2088-04-20`, **then** the id list contains this booking.
+2. **When** I search from `2088-04-16` to `2088-04-19` (the stay's own dates), **then** the list does not contain this booking.
+3. **When** I search from `2088-03-01` to `2088-03-20`, **then** the list does not contain this booking.
+
+Restful Booker uses strict bounds: check-in must be after the query check-in, and check-out must be before the query check-out. The dates are far enough ahead that the public demo data does not already occupy the window. The list can contain other ids. The test asserts that this id is present or absent. It does not assert that the list has only this id.
+
+### Test cases
+
+| ID                | Title                                                                   | Type | Priority | Preconditions                                                                | Steps                                                                                                                                                                                                                                                                                                        | Expected result                                                                                                                                                     | Automated | Spec                                                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| TC-API-SEARCH-002 | Finds a booking only when the stay sits strictly inside the date window | Edge | Medium   | A demo admin token is available, used only to delete the booking afterwards. | 1. Create a booking with check-in `2088-04-16` and check-out `2088-04-19`.<br>2. `GET /booking` with check-in `2088-04-15` and check-out `2088-04-20`.<br>3. `GET /booking` with the stay's own dates.<br>4. `GET /booking` with check-in `2088-03-01` and check-out `2088-03-20`.<br>5. Delete the booking. | Create is status 200. Each search is status 200 and JSON. The first window's id list contains this booking. The stay's own dates do not. The March window does not. | Yes       | [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts) `finds a booking only when the stay sits strictly inside the date window` |
