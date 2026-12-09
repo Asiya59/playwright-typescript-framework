@@ -4,11 +4,15 @@
  * performance_glitch_user can sign in. The inventory page blocks the main thread
  * for about five seconds before the products are painted. The catalog is the normal one.
  * Only the glitch-user spec signs in as that account.
- * problem_user replaces every product photo with a broken image.
+ * problem_user replaces every product photo on the list with a broken image.
+ * Each product link opens the next id. The backpack opens the fleece, and
+ * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.
+ * A real item page still shows that item's photo. visual_user breaks only the
+ * backpack on the list, and its item page still shows the real backpack.
  * On checkout, keystrokes in the last name field do not stay there.
  * Each character is written into the first name, and the last name stays empty,
  * so the form still asks for a last name.
- * Only the problem-user and problem-checkout specs sign in as that account.
+ * Only the problem-user, problem-checkout, and problem-item specs sign in as that account.
  * error_user can sign in. Its sort control reports a failure instead of reordering.
  * Remove on the product list throws, and the item stays in the cart.
  * Remove on the cart page still works.
