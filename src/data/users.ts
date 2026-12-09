@@ -3,7 +3,8 @@
  * Every user on this practice site shares the same password.
  * performance_glitch_user can sign in. The inventory page blocks the main thread
  * for about five seconds before the products are painted. The catalog is the normal one.
- * Only the glitch-user spec signs in as that account.
+ * Price low to high still reorders that catalog after it paints.
+ * Only the glitch-user and glitch-sort specs sign in as that account.
  * problem_user replaces every product photo with a broken image.
  * On checkout, keystrokes in the last name field do not stay there.
  * Each character is written into the first name, and the last name stays empty,
