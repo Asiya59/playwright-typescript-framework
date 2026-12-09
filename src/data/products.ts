@@ -29,9 +29,25 @@ export const bikeLight = {
 
 export const fleeceJacket = {
   slug: 'sauce-labs-fleece-jacket',
+  // The item page is /inventory-item.html?id=5.
+  id: 5,
   name: 'Sauce Labs Fleece Jacket',
   price: 49.99,
   priceLabel: formatMoney(49.99),
+  description:
+    "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+} as const;
+
+/**
+ * problem_user opens this id from the fleece. It is not one of the six products.
+ * The price is the text on the page, including the square-root sign.
+ */
+export const missingItem = {
+  id: 6,
+  name: 'ITEM NOT FOUND',
+  description:
+    "We're sorry, but your call could not be completed as dialled. Please check your number, and try your call again. If you are in need of assistance, please dial 0 to be connected with an operator. This is a recording. 4 T 1.",
+  priceLabel: '$√-1',
 } as const;
 
 export const namesAtoZ = [

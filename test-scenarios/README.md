@@ -47,7 +47,7 @@ Each feature file has the user stories for that feature. Each story has the stan
 | Automated       | **Yes** for every case in this catalog. `@smoke` is called out when that test carries the tag. Every case is also `@regression`. UI cases are `@ui`. API cases are `@api`.                                                |
 | Spec            | A relative link to the spec file, and the exact `test()` title. Search the file for that title.                                                                                                                           |
 
-UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 35 UI cases on 3 browsers, plus 25 API cases: 130 test runs.
+UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 36 UI cases on 3 browsers, plus 25 API cases: 133 test runs.
 
 ## Coverage summary
 
@@ -57,15 +57,15 @@ UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no brows
 | Product catalog     | UI   |       4 |          7 | [ui/catalog.md](ui/catalog.md)                   |
 | Shopping cart       | UI   |       5 |          6 | [ui/cart.md](ui/cart.md)                         |
 | Checkout            | UI   |       4 |         10 | [ui/checkout.md](ui/checkout.md)                 |
-| Special accounts    | UI   |       6 |          6 | [ui/special-accounts.md](ui/special-accounts.md) |
+| Special accounts    | UI   |       7 |          7 | [ui/special-accounts.md](ui/special-accounts.md) |
 | Health check        | API  |       1 |          1 | [api/health.md](api/health.md)                   |
 | Authentication      | API  |       3 |          6 | [api/auth.md](api/auth.md)                       |
 | Booking records     | API  |       4 |         10 | [api/bookings.md](api/bookings.md)               |
 | Booking search      | API  |       2 |          2 | [api/search.md](api/search.md)                   |
 | Booking field rules | API  |       5 |          6 | [api/field-rules.md](api/field-rules.md)         |
-| **Total**           |      |  **38** |     **60** |                                                  |
+| **Total**           |      |  **39** |     **61** |                                                  |
 
-UI is 23 stories and 35 test cases. API is 15 stories and 25 test cases.
+UI is 24 stories and 36 test cases. API is 15 stories and 25 test cases.
 
 ## Smoke
 
@@ -96,7 +96,6 @@ From the [roadmap](../docs/ROADMAP.md). These are not started:
 Gaps next to tests that already exist:
 
 - `performance_glitch_user` is only followed through add-to-cart. Checkout, sorting, and logout are not repeated for that account.
-- `problem_user` product photos are checked on the list only. The item-page photo is checked for `visual_user`, not for `problem_user`.
 - HTTP Basic is checked for a partial update. A full update (`PUT`) and a delete with Basic auth are not.
 - `GET /booking` with no name filter and no date filter (the full id list) is not asserted. Name search and date search are.
 
