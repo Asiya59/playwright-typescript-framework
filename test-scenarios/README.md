@@ -47,7 +47,7 @@ Each feature file has the user stories for that feature. Each story has the stan
 | Automated       | **Yes** for every case in this catalog. `@smoke` is called out when that test carries the tag. Every case is also `@regression`. UI cases are `@ui`. API cases are `@api`.                                                |
 | Spec            | A relative link to the spec file, and the exact `test()` title. Search the file for that title.                                                                                                                           |
 
-UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 35 UI cases on 3 browsers, plus 26 API cases: 131 test runs.
+UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 35 UI cases on 3 browsers, plus 27 API cases: 132 test runs.
 
 ## Coverage summary
 
@@ -59,13 +59,13 @@ UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no brows
 | Checkout            | UI   |       4 |         10 | [ui/checkout.md](ui/checkout.md)                 |
 | Special accounts    | UI   |       6 |          6 | [ui/special-accounts.md](ui/special-accounts.md) |
 | Health check        | API  |       1 |          1 | [api/health.md](api/health.md)                   |
-| Authentication      | API  |       3 |          6 | [api/auth.md](api/auth.md)                       |
+| Authentication      | API  |       4 |          7 | [api/auth.md](api/auth.md)                       |
 | Booking records     | API  |       4 |         10 | [api/bookings.md](api/bookings.md)               |
 | Booking search      | API  |       3 |          3 | [api/search.md](api/search.md)                   |
 | Booking field rules | API  |       5 |          6 | [api/field-rules.md](api/field-rules.md)         |
-| **Total**           |      |  **39** |     **61** |                                                  |
+| **Total**           |      |  **40** |     **62** |                                                  |
 
-UI is 23 stories and 35 test cases. API is 16 stories and 26 test cases.
+UI is 23 stories and 35 test cases. API is 17 stories and 27 test cases.
 
 ## Smoke
 
@@ -97,7 +97,7 @@ Gaps next to tests that already exist:
 
 - `performance_glitch_user` is only followed through add-to-cart. Checkout, sorting, and logout are not repeated for that account.
 - `problem_user` product photos are checked on the list only. The item-page photo is checked for `visual_user`, not for `problem_user`.
-- HTTP Basic is checked for a partial update. A full update (`PUT`) and a delete with Basic auth are not.
+- HTTP Basic is checked for a partial update and a full update (`PUT`). A delete with Basic auth is not.
 
 ## Related
 
