@@ -2,18 +2,18 @@
 
 [Catalog](../README.md)
 
-A caller looks up booking ids by guest name or by a stay-date window. Both filters are stricter than a typical search box.
+A caller looks up booking ids by guest name, by a stay-date window, or with no filter at all. Both filters are stricter than a typical search box. The unfiltered call returns every id the service currently holds.
 
-|            |                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| App        | [Restful Booker](https://restful-booker.herokuapp.com)                                                                               |
-| Role       | API client                                                                                                                           |
-| Specs      | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts), [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts) |
-| Runs on    | The `api` project. No browser.                                                                                                       |
-| Stories    | 2                                                                                                                                    |
-| Test cases | 2                                                                                                                                    |
+|            |                                                                                                                                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App        | [Restful Booker](https://restful-booker.herokuapp.com)                                                                                                                                             |
+| Role       | API client                                                                                                                                                                                         |
+| Specs      | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts), [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts), [`booking-ids.spec.ts`](../../tests/api/booking-ids.spec.ts) |
+| Runs on    | The `api` project. No browser.                                                                                                                                                                     |
+| Stories    | 3                                                                                                                                                                                                  |
+| Test cases | 3                                                                                                                                                                                                  |
 
-`GET /booking` returns a list of `{ "bookingid": <number> }`. Name filters are query parameters `firstname` and `lastname`. Date filters are `checkin` and `checkout`. Neither search needs a token. The bookings these tests create are deleted afterwards.
+`GET /booking` returns a list of `{ "bookingid": <number> }`. Name filters are query parameters `firstname` and `lastname`. Date filters are `checkin` and `checkout`. With no query parameters the list is every id. None of these calls needs a token. The bookings these tests create are deleted afterwards.
 
 ## US-API-SEARCH-01 Find a booking by the guest name
 
@@ -55,3 +55,21 @@ Restful Booker uses strict bounds: check-in must be after the query check-in, an
 | ID                | Title                                                                   | Type | Priority | Preconditions                                                                | Steps                                                                                                                                                                                                                                                                                                        | Expected result                                                                                                                                                     | Automated | Spec                                                                                                                                       |
 | ----------------- | ----------------------------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | TC-API-SEARCH-002 | Finds a booking only when the stay sits strictly inside the date window | Edge | Medium   | A demo admin token is available, used only to delete the booking afterwards. | 1. Create a booking with check-in `2088-04-16` and check-out `2088-04-19`.<br>2. `GET /booking` with check-in `2088-04-15` and check-out `2088-04-20`.<br>3. `GET /booking` with the stay's own dates.<br>4. `GET /booking` with check-in `2088-03-01` and check-out `2088-03-20`.<br>5. Delete the booking. | Create is status 200. Each search is status 200 and JSON. The first window's id list contains this booking. The stay's own dates do not. The March window does not. | Yes       | [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts) `finds a booking only when the stay sits strictly inside the date window` |
+
+## US-API-SEARCH-03 List every booking id
+
+As an API client,
+I want the unfiltered id list to include a booking I just created,
+so that a create is visible without guessing the guest name or the stay dates.
+
+### Acceptance criteria
+
+1. **Given** a booking was just created, **when** I `GET /booking` with no first name, last name, or dates, **then** the status is 200, the content type is JSON, every entry matches the booking-id schema, the list has more than one id, and this booking's id is in the list.
+
+The public demo already holds other bookings. The test does not assert an exact count. The booking is deleted afterwards.
+
+### Test cases
+
+| ID                | Title                                            | Type     | Priority | Preconditions                                               | Steps                                       | Expected result                                                                                                                                                          | Automated | Spec                                                                                                            |
+| ----------------- | ------------------------------------------------ | -------- | -------- | ----------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------- |
+| TC-API-SEARCH-003 | Includes a new booking in the unfiltered id list | Positive | High     | A booking exists. It is deleted after the test. No filters. | 1. `GET /booking` with no query parameters. | Status 200. The content type contains `application/json`. The body matches the booking-id list schema. The list has more than one id, and it includes this booking's id. | Yes       | [`booking-ids.spec.ts`](../../tests/api/booking-ids.spec.ts) `includes a new booking in the unfiltered id list` |
