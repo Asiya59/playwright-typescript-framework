@@ -175,6 +175,27 @@ export class BookingClient {
   }
 
   /**
+   * PUT with HTTP Basic credentials instead of the token cookie.
+   * PUT replaces the whole booking. The demo admin is accepted this way.
+   */
+  updateBookingWithBasicAuth(
+    id: number,
+    booking: Booking,
+    username: string,
+    password: string,
+  ): Promise<APIResponse> {
+    const encoded = btoa(`${username}:${password}`);
+    return this.request.put(`/booking/${id}`, {
+      headers: {
+        ...jsonHeaders,
+        Authorization: `Basic ${encoded}`,
+      },
+      data: booking,
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * PATCH with HTTP Basic credentials instead of the token cookie.
    * The demo admin is accepted this way. A Bearer token is not.
    */
