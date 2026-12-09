@@ -2,7 +2,7 @@
 
 Read this the night before a demo. The words are short on purpose, so you can say them out loud.
 
-The suite has 61 test cases. Thirty-six of them drive SauceDemo in a browser. Twenty-five of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit. The readable catalog is [test-scenarios](../test-scenarios/README.md): feature, user story, test case.
+The suite has 64 test cases. Thirty-seven of them drive SauceDemo in a browser. Twenty-seven of them call Restful Booker over HTTP. CI runs the browser cases on Chromium, Firefox, and WebKit. The readable catalog is [test-scenarios](../test-scenarios/README.md): feature, user story, test case.
 
 ## How to demo it in five minutes
 
