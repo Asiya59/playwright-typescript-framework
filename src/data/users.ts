@@ -3,7 +3,8 @@
  * Every user on this practice site shares the same password.
  * performance_glitch_user can sign in. The inventory page blocks the main thread
  * for about five seconds before the products are painted. The catalog is the normal one.
- * Only the glitch-user spec signs in as that account.
+ * Price low to high still reorders that catalog after it paints.
+ * Only the glitch-user and glitch-sort specs sign in as that account.
  * problem_user replaces every product photo on the list with a broken image.
  * Each product link opens the next id. The backpack opens the fleece, and
  * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.
