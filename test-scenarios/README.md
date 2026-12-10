@@ -100,4 +100,3 @@ Gaps next to tests that already exist:
 ## Related
 
 - Order-total pricing rules and worked examples: [US-01](../docs/user-stories/checkout-order-total.md), catalogued here as [US-UI-CHECKOUT-03](ui/checkout.md)
-- Why the suite is shaped this way: [Interview notes](../docs/INTERVIEW_NOTES.md)

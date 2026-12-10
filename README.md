@@ -79,7 +79,6 @@ tests/api/                 API specs
 test-scenarios/            features, user stories, and every test case
 .github/workflows/ci.yml   lint, test, report artifact, Pages deploy
 docs/user-stories/         agile stories and acceptance criteria
-docs/INTERVIEW_NOTES.md    design choices and short answers
 docs/ROADMAP.md            what v2 would add
 ```
 
@@ -166,5 +165,4 @@ If the deploy job sits on "Waiting for review", open **Settings → Environments
 ## More detail
 
 - [Test scenarios](test-scenarios/README.md) — features, user stories, and a test case for every spec
-- [Interview notes](docs/INTERVIEW_NOTES.md) — why the design looks like this, and short answers to likely questions
 - [Roadmap](docs/ROADMAP.md) — accessibility, visual checks, contract tests, Docker, sharding, more apps
