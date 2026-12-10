@@ -2,16 +2,16 @@
 
 [Catalog](../README.md)
 
-A caller looks up booking ids by guest name, by a stay-date window, or with no filter at all. Both filters are stricter than a typical search box. The unfiltered call returns every id the service currently holds.
+A caller looks up booking ids by guest name, by a stay-date window, or with no filter at all. Both filters are stricter than a typical search box. A last name that two guests share returns both ids. The unfiltered call returns every id the service currently holds.
 
-|            |                                                                                                                                                                                                    |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App        | [Restful Booker](https://restful-booker.herokuapp.com)                                                                                                                                             |
-| Role       | API client                                                                                                                                                                                         |
-| Specs      | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts), [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts), [`booking-ids.spec.ts`](../../tests/api/booking-ids.spec.ts) |
-| Runs on    | The `api` project. No browser.                                                                                                                                                                     |
-| Stories    | 3                                                                                                                                                                                                  |
-| Test cases | 3                                                                                                                                                                                                  |
+|            |                                                                                                                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App        | [Restful Booker](https://restful-booker.herokuapp.com)                                                                                                                                                                                                                     |
+| Role       | API client                                                                                                                                                                                                                                                                 |
+| Specs      | [`booking-search.spec.ts`](../../tests/api/booking-search.spec.ts), [`booking-dates.spec.ts`](../../tests/api/booking-dates.spec.ts), [`booking-ids.spec.ts`](../../tests/api/booking-ids.spec.ts), [`booking-lastname.spec.ts`](../../tests/api/booking-lastname.spec.ts) |
+| Runs on    | The `api` project. No browser.                                                                                                                                                                                                                                             |
+| Stories    | 4                                                                                                                                                                                                                                                                          |
+| Test cases | 4                                                                                                                                                                                                                                                                          |
 
 `GET /booking` returns a list of `{ "bookingid": <number> }`. Name filters are query parameters `firstname` and `lastname`. Date filters are `checkin` and `checkout`. With no query parameters the list is every id. None of these calls needs a token. The bookings these tests create are deleted afterwards.
 
@@ -73,3 +73,23 @@ The public demo already holds other bookings. The test does not assert an exact 
 | ID                | Title                                            | Type     | Priority | Preconditions                                               | Steps                                       | Expected result                                                                                                                                                          | Automated | Spec                                                                                                            |
 | ----------------- | ------------------------------------------------ | -------- | -------- | ----------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------- |
 | TC-API-SEARCH-003 | Includes a new booking in the unfiltered id list | Positive | High     | A booking exists. It is deleted after the test. No filters. | 1. `GET /booking` with no query parameters. | Status 200. The content type contains `application/json`. The body matches the booking-id list schema. The list has more than one id, and it includes this booking's id. | Yes       | [`booking-ids.spec.ts`](../../tests/api/booking-ids.spec.ts) `includes a new booking in the unfiltered id list` |
+
+## US-API-SEARCH-04 Find every guest who shares a last name
+
+As an API client,
+I want a last-name search to return every booking with that last name,
+so that two guests in the same family are both found, and a swapped name is not.
+
+### Acceptance criteria
+
+1. **Given** two bookings share a last name and have different first names, **when** I search by that last name alone, **then** the list is those two booking ids.
+2. **When** I search by one of those first names and that last name, **then** the list is only that guest.
+3. **When** I search by that first name and a last name with one extra character, **then** the list is empty.
+
+The names look like `Ada<suffix>` and `Bea<suffix>` with last name `Shared<suffix>`. The suffix is 10 letters or digits, so the last name does not collide with other bookings on the public API. The id list is compared after sorting, because the service does not promise an order.
+
+### Test cases
+
+| ID                | Title                                                              | Type     | Priority | Preconditions                                                                 | Steps                                                                                                                                                                                                                                                           | Expected result                                                                                                                                                                                                       | Automated | Spec                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------ | -------- | -------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| TC-API-SEARCH-004 | Returns every guest who shares a last name, and not a swapped pair | Positive | High     | A demo admin token is available, used only to delete the bookings afterwards. | 1. Create two bookings that share a unique last name.<br>2. `GET /booking` with that last name only.<br>3. `GET /booking` with one first name and that last name.<br>4. `GET /booking` with that first name and a longer last name.<br>5. Delete both bookings. | Both creates are status 200. Step 2 is status 200 and JSON, and the id list is exactly those two ids. Step 3 is status 200 and JSON, and the id list is the one guest. Step 4 is status 200 and the id list is empty. | Yes       | [`booking-lastname.spec.ts`](../../tests/api/booking-lastname.spec.ts) `returns every guest who shares a last name, and not a swapped pair` |
