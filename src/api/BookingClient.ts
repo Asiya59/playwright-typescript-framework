@@ -175,6 +175,22 @@ export class BookingClient {
   }
 
   /**
+   * DELETE with HTTP Basic credentials instead of the token cookie.
+   * The demo admin is accepted this way. A wrong password is refused.
+   * Delete has no body, so this does not send a JSON content type.
+   */
+  deleteBookingWithBasicAuth(id: number, username: string, password: string): Promise<APIResponse> {
+    const encoded = btoa(`${username}:${password}`);
+    return this.request.delete(`/booking/${id}`, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Basic ${encoded}`,
+      },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * PUT with HTTP Basic credentials instead of the token cookie.
    * PUT replaces the whole booking. The demo admin is accepted this way.
    */
