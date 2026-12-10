@@ -12,6 +12,7 @@ import { buildBooking } from '../data/bookingBuilder';
 import { users } from '../data/users';
 import { CartPage } from '../pages/CartPage';
 import { CatalogSliderPage } from '../pages/CatalogSliderPage';
+import { CatalogSpinnerPage } from '../pages/CatalogSpinnerPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { LoginPage } from '../pages/LoginPage';
@@ -28,6 +29,7 @@ type Fixtures = {
   productPage: ProductPage;
   cartPage: CartPage;
   catalogSliderPage: CatalogSliderPage;
+  catalogSpinnerPage: CatalogSpinnerPage;
   checkoutPage: CheckoutPage;
   /** A page that is already logged in as the standard user, on the inventory screen. */
   loggedInPage: Page;
@@ -66,6 +68,10 @@ export const test = base.extend<Fixtures>({
 
   catalogSliderPage: async ({ page }, use) => {
     await use(new CatalogSliderPage(page));
+  },
+
+  catalogSpinnerPage: async ({ page }, use) => {
+    await use(new CatalogSpinnerPage(page));
   },
 
   checkoutPage: async ({ page }, use) => {
