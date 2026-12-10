@@ -55,7 +55,7 @@ UI cases run on Chromium, Firefox, and WebKit. The spec file is the same for all
 | [US-API-RULES-04](api/field-rules.md) Store the deposit flag by truthiness                          | TC-API-RULES-005                                                                                                       | [`booking-deposit.spec.ts`](../tests/api/booking-deposit.spec.ts)                                                                                                                         |
 | [US-API-RULES-05](api/field-rules.md) Choose JSON or XML, and be refused for text/xml               | TC-API-RULES-006                                                                                                       | [`booking-accept.spec.ts`](../tests/api/booking-accept.spec.ts)                                                                                                                           |
 
-43 stories. 65 test cases.
+44 stories. 66 test cases.
 
 ## Spec file to test cases
 
