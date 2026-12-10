@@ -10,12 +10,12 @@ Latest HTML report (after GitHub Pages is switched on): [asiya59.github.io/playw
 
 ## What the suite covers
 
-64 test cases. The 37 UI cases run on Chromium, Firefox, and WebKit. The 27 API cases run once, with no browser. The full catalog, written as features, user stories, and test cases, is in [Test scenarios](test-scenarios/README.md).
+65 test cases. The 38 UI cases run on Chromium, Firefox, and WebKit. The 27 API cases run once, with no browser. The full catalog, written as features, user stories, and test cases, is in [Test scenarios](test-scenarios/README.md).
 
 | Area              | Cases |
 | ----------------- | ----: |
 | Login and session |     6 |
-| Catalog           |     7 |
+| Catalog           |     8 |
 | Cart              |     6 |
 | Checkout          |    10 |
 | Special accounts  |     8 |

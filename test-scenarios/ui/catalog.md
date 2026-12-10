@@ -2,16 +2,16 @@
 
 [Catalog](../README.md)
 
-A signed-in shopper sorts the SauceDemo product list, opens a product, and steps through the catalog slider. One case checks that leaving a product drops the sort the shopper just chose.
+A signed-in shopper sorts the SauceDemo product list, opens a product, and steps through the catalog slider. One case checks that leaving a product drops the sort the shopper just chose. Another waits out the catalog spinner and checks the grid that replaces it.
 
-|            |                                                                                                                                                                                                                                                          |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App        | [SauceDemo](https://www.saucedemo.com)                                                                                                                                                                                                                   |
-| Role       | Shopper, already signed in as `standard_user`                                                                                                                                                                                                            |
-| Specs      | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts), [`product-details.spec.ts`](../../tests/ui/product-details.spec.ts), [`sort-return.spec.ts`](../../tests/ui/sort-return.spec.ts), [`catalog-slider.spec.ts`](../../tests/ui/catalog-slider.spec.ts) |
-| Runs on    | Chromium, Firefox, and WebKit                                                                                                                                                                                                                            |
-| Stories    | 4                                                                                                                                                                                                                                                        |
-| Test cases | 7                                                                                                                                                                                                                                                        |
+|            |                                                                                                                                                                                                                                                                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App        | [SauceDemo](https://www.saucedemo.com)                                                                                                                                                                                                                                                                                        |
+| Role       | Shopper, already signed in as `standard_user`                                                                                                                                                                                                                                                                                 |
+| Specs      | [`sorting.spec.ts`](../../tests/ui/sorting.spec.ts), [`product-details.spec.ts`](../../tests/ui/product-details.spec.ts), [`sort-return.spec.ts`](../../tests/ui/sort-return.spec.ts), [`catalog-slider.spec.ts`](../../tests/ui/catalog-slider.spec.ts), [`catalog-spinner.spec.ts`](../../tests/ui/catalog-spinner.spec.ts) |
+| Runs on    | Chromium, Firefox, and WebKit                                                                                                                                                                                                                                                                                                 |
+| Stories    | 5                                                                                                                                                                                                                                                                                                                             |
+| Test cases | 8                                                                                                                                                                                                                                                                                                                             |
 
 The six products, in name order from A to Z:
 
@@ -109,3 +109,29 @@ The slide order is not A to Z and it is not by price:
 | ID                | Title                     | Type     | Priority | Preconditions                   | Steps                                                                | Expected result                                                                                                                                                | Automated | Spec                                                                                          |
 | ----------------- | ------------------------- | -------- | -------- | ------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------- |
 | TC-UI-CATALOG-007 | Shows one product per dot | Positive | Medium   | Signed in on `/inventory.html`. | 1. Open the catalog slider.<br>2. Click each dot from first to last. | The URL is `/dynamic-catalog-slider.html` and the menu has `aria-hidden="true"`. Each dot becomes active and shows the name and price in the slide list above. | Yes       | [`catalog-slider.spec.ts`](../../tests/ui/catalog-slider.spec.ts) `shows one product per dot` |
+
+## US-UI-CATALOG-05 See the products after the catalog spinner
+
+As a shopper,
+I want the spinner catalog to replace its loading state with the six products,
+so that I can read every name and price once the grid is ready.
+
+### Acceptance criteria
+
+1. **Given** I am on the products page, **when** I open the catalog spinner, **then** the URL is `/dynamic-catalog-spinner.html`, the menu is hidden from assistive tech (`aria-hidden="true"`), and a loading spinner is visible with accessible name "Loading".
+2. **When** the spinner finishes, **then** it is gone and the grid shows the six products below, each with its price. The order matches the slider. It is not A to Z and it is not by price.
+
+The spinner hides itself after a short delay, at most a few seconds. The test waits for each product name. It does not sleep for a fixed time.
+
+1. Sauce Labs Bike Light — $9.99
+2. Sauce Labs Bolt T-Shirt — $15.99
+3. Sauce Labs Onesie — $7.99
+4. Test.allTheThings() T-Shirt (Red) — $15.99
+5. Sauce Labs Backpack — $29.99
+6. Sauce Labs Fleece Jacket — $49.99
+
+### Test cases
+
+| ID                | Title                                            | Type     | Priority | Preconditions                   | Steps                        | Expected result                                                                                                                                                                                                                                                   | Automated | Spec                                                                                                                   |
+| ----------------- | ------------------------------------------------ | -------- | -------- | ------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| TC-UI-CATALOG-008 | Shows the six products after the loading spinner | Positive | Medium   | Signed in on `/inventory.html`. | 1. Open the catalog spinner. | The URL is `/dynamic-catalog-spinner.html`, the heading is "Dynamic Catalog - Spinner", and the menu has `aria-hidden="true"`. The spinner is visible with accessible name "Loading", then it is gone. Each grid cell shows the name and price in the list above. | Yes       | [`catalog-spinner.spec.ts`](../../tests/ui/catalog-spinner.spec.ts) `shows the six products after the loading spinner` |
