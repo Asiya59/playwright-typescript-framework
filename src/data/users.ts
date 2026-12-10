@@ -17,7 +17,11 @@
  * error_user can sign in. Its sort control reports a failure instead of reordering.
  * Remove on the product list throws, and the item stays in the cart.
  * Remove on the cart page still works.
- * Only the error-user and error-user-remove specs sign in as that account.
+ * On checkout, a keystroke in the last name throws, and the form still continues
+ * because this account skips the last-name required check.
+ * Finish calls a method that does not exist, so the order stays on the overview
+ * and the cart is not cleared.
+ * Only the error-user, error-user-remove, and error-user-checkout specs sign in as that account.
  * visual_user can sign in. The backpack photo on the list is the broken image,
  * and the menu icon is marked visual_failure. The product page still shows the real photo.
  * The visual-user spec is the one that checks those photos.
