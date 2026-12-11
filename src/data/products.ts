@@ -68,6 +68,16 @@ export const pricesHighToLow = [49.99, 29.99, 15.99, 15.99, 9.99, 7.99] as const
 export const boltShirt = {
   slug: 'sauce-labs-bolt-t-shirt',
   name: 'Sauce Labs Bolt T-Shirt',
+  price: 15.99,
+  priceLabel: formatMoney(15.99),
+} as const;
+
+/** The other $15.99 shirt. A price sort can list it beside the bolt shirt either way. */
+export const redShirt = {
+  slug: 'test.allthethings()-t-shirt-(red)',
+  name: 'Test.allTheThings() T-Shirt (Red)',
+  price: 15.99,
+  priceLabel: formatMoney(15.99),
 } as const;
 
 export const onesie = {
