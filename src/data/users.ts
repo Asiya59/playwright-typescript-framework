@@ -4,7 +4,9 @@
  * performance_glitch_user can sign in. The inventory page blocks the main thread
  * for about five seconds before the products are painted. The catalog is the normal one.
  * Price low to high still reorders that catalog after it paints.
- * Only the glitch-user and glitch-sort specs sign in as that account.
+ * Checkout still completes after that paint: the bike light can be ordered,
+ * and the cart badge is gone on the thank-you page.
+ * Only the glitch-user, glitch-sort, and glitch-checkout specs sign in as that account.
  * problem_user replaces every product photo on the list with a broken image.
  * Each product link opens the next id. The backpack opens the fleece, and
  * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.
