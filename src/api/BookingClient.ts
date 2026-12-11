@@ -108,17 +108,32 @@ export class BookingClient {
   }
 
   /**
-   * GET /booking with optional name filters.
+   * GET /booking with optional name and date filters.
    * The API matches the full name, and the match is case-sensitive.
+   * When both checkin and checkout are set, the stay must sit strictly
+   * inside that window, the same rule as findBookingsByDate.
    * An empty filter list returns every booking id.
    */
-  getBookingIds(filters: { firstname?: string; lastname?: string } = {}): Promise<APIResponse> {
+  getBookingIds(
+    filters: {
+      firstname?: string;
+      lastname?: string;
+      checkin?: string;
+      checkout?: string;
+    } = {},
+  ): Promise<APIResponse> {
     const params: Record<string, string> = {};
     if (filters.firstname !== undefined) {
       params.firstname = filters.firstname;
     }
     if (filters.lastname !== undefined) {
       params.lastname = filters.lastname;
+    }
+    if (filters.checkin !== undefined) {
+      params.checkin = filters.checkin;
+    }
+    if (filters.checkout !== undefined) {
+      params.checkout = filters.checkout;
     }
 
     return this.request.get('/booking', {
