@@ -2,16 +2,16 @@
 
 [Catalog](../README.md)
 
-A shopper signs in to SauceDemo, signs out, and is sent back to the login form when a shop page is opened with no session.
+A shopper signs in to SauceDemo, is told why a sign-in failed, can close that error and try again, signs out, and is sent back to the login form when a shop page is opened with no session.
 
-|            |                                                                                                                        |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| App        | [SauceDemo](https://www.saucedemo.com)                                                                                 |
-| Role       | Shopper                                                                                                                |
-| Specs      | [`tests/ui/login.spec.ts`](../../tests/ui/login.spec.ts), [`tests/ui/session.spec.ts`](../../tests/ui/session.spec.ts) |
-| Runs on    | Chromium, Firefox, and WebKit                                                                                          |
-| Stories    | 4                                                                                                                      |
-| Test cases | 6                                                                                                                      |
+|            |                                                                                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| App        | [SauceDemo](https://www.saucedemo.com)                                                                                                                                                           |
+| Role       | Shopper                                                                                                                                                                                          |
+| Specs      | [`tests/ui/login.spec.ts`](../../tests/ui/login.spec.ts), [`tests/ui/login-dismiss.spec.ts`](../../tests/ui/login-dismiss.spec.ts), [`tests/ui/session.spec.ts`](../../tests/ui/session.spec.ts) |
+| Runs on    | Chromium, Firefox, and WebKit                                                                                                                                                                    |
+| Stories    | 5                                                                                                                                                                                                |
+| Test cases | 7                                                                                                                                                                                                |
 
 Every SauceDemo account on this demo shares the password `secret_sauce`. The standard shopper is `standard_user`. Tests that are not about the login form itself start already signed in as that user.
 
@@ -83,3 +83,23 @@ so that those pages are not readable without a session.
 | ID              | Title                                             | Type     | Priority | Preconditions                    | Steps                                               | Expected result                                                                                                                                                                                                                                            | Automated | Spec                                                                                                    |
 | --------------- | ------------------------------------------------- | -------- | -------- | -------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
 | TC-UI-LOGIN-006 | Sends a signed-out shopper back to the login form | Negative | High     | A fresh browser with no session. | 1. Open `/inventory.html`.<br>2. Open `/cart.html`. | After step 1 the URL is not the inventory page, the login button is visible, and the error is "Epic sadface: You can only access '/inventory.html' when you are logged in." After step 2 the same is true for `/cart.html`, and the error names that path. | Yes       | [`session.spec.ts`](../../tests/ui/session.spec.ts) `sends a signed-out shopper back to the login form` |
+
+## US-UI-LOGIN-05 Close a failed sign-in and try again
+
+As a shopper,
+I want to close a sign-in error and try again,
+so that a wrong username does not leave the form stuck.
+
+### Acceptance criteria
+
+1. **Given** I sign in as `not_a_real_user` with password `secret_sauce`, **then** the error is "Epic sadface: Username and password do not match any user in this service".
+2. **When** I close that error, **then** the message is gone, the login button is still visible, and the URL is not the products page.
+3. **When** I then sign in as `standard_user`, **then** I land on `/inventory.html` and the heading is "Products".
+
+The close control is `data-test="error-button"`. Closing it removes the error. It does not sign the shopper in.
+
+### Test cases
+
+| ID              | Title                                                  | Type     | Priority | Preconditions                 | Steps                                                                                                                                                                          | Expected result                                                                                                                                                                                                                                                                        | Automated | Spec                                                                                                                     |
+| --------------- | ------------------------------------------------------ | -------- | -------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| TC-UI-LOGIN-007 | Hides the login error when it is closed, then signs in | Negative | High     | The shopper is not signed in. | 1. Open the login page.<br>2. Sign in as `not_a_real_user` with password `secret_sauce`.<br>3. Close the error.<br>4. Sign in as `standard_user` with password `secret_sauce`. | After step 2 the error is "Epic sadface: Username and password do not match any user in this service". After step 3 the error is gone, the login button is visible, and the URL does not contain `inventory`. After step 4 the URL is `/inventory.html` and the heading is "Products". | Yes       | [`login-dismiss.spec.ts`](../../tests/ui/login-dismiss.spec.ts) `hides the login error when it is closed, then signs in` |

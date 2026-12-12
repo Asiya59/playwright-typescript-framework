@@ -11,12 +11,15 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly error: Locator;
+  /** The button on the error banner. Clicking it removes the message. */
+  readonly errorCloseButton: Locator;
 
   constructor(private readonly page: Page) {
     this.usernameInput = page.getByTestId('username');
     this.passwordInput = page.getByTestId('password');
     this.loginButton = page.getByTestId('login-button');
     this.error = page.getByTestId('error');
+    this.errorCloseButton = page.getByTestId('error-button');
   }
 
   async goto(): Promise<void> {
