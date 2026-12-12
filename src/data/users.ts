@@ -10,8 +10,8 @@
  * problem_user replaces every product photo on the list with a broken image.
  * Each product link opens the next id. The backpack opens the fleece, and
  * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.
- * A real item page still shows that item's photo. visual_user breaks only the
- * backpack on the list, and its item page still shows the real backpack.
+ * A real item page still shows that item's photo. Unlike visual_user, every
+ * list photo is broken, not only the first one.
  * On checkout, keystrokes in the last name field do not stay there.
  * Each character is written into the first name, and the last name stays empty,
  * so the form still asks for a last name.
@@ -24,9 +24,14 @@
  * Finish calls a method that does not exist, so the order stays on the overview
  * and the cart is not cleared.
  * Only the error-user, error-user-remove, and error-user-checkout specs sign in as that account.
- * visual_user can sign in. The backpack photo on the list is the broken image,
- * and the menu icon is marked visual_failure. The product page still shows the real photo.
- * The visual-user spec is the one that checks those photos.
+ * visual_user can sign in. On the default list the backpack is first, and that
+ * photo is the broken image. The menu icon is marked visual_failure.
+ * The product page still shows the real photo.
+ * A price sort reorders the names by the real shelf prices. The broken photo
+ * stays in the first slot, so it lands on the onesie, and the backpack shows
+ * its real photo.
+ * The visual-user spec checks the default list and the item page.
+ * The visual-sort spec checks the photo after a price sort.
  * The cart-handoff spec also signs in as visual_user, after standard_user logs out,
  * to show the cart stays in the browser. It does not check the photos.
  */
