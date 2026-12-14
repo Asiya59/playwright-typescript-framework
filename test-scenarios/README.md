@@ -47,14 +47,14 @@ Each feature file has the user stories for that feature. Each story has the stan
 | Automated       | **Yes** for every case in this catalog. `@smoke` is called out when that test carries the tag. Every case is also `@regression`. UI cases are `@ui`. API cases are `@api`.                                                |
 | Spec            | A relative link to the spec file, and the exact `test()` title. Search the file for that title.                                                                                                                           |
 
-UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 44 UI cases on 3 browsers, plus 35 API cases: 167 test runs.
+UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 45 UI cases on 3 browsers, plus 35 API cases: 170 test runs.
 
 ## Coverage summary
 
 | Feature             | Area | Stories | Test cases | Document                                         |
 | ------------------- | ---- | ------: | ---------: | ------------------------------------------------ |
 | Login and session   | UI   |       5 |          7 | [ui/login.md](ui/login.md)                       |
-| Product catalog     | UI   |       5 |          8 | [ui/catalog.md](ui/catalog.md)                   |
+| Product catalog     | UI   |       6 |          9 | [ui/catalog.md](ui/catalog.md)                   |
 | Shopping cart       | UI   |       7 |          8 | [ui/cart.md](ui/cart.md)                         |
 | Checkout            | UI   |       4 |         10 | [ui/checkout.md](ui/checkout.md)                 |
 | Special accounts    | UI   |      11 |         11 | [ui/special-accounts.md](ui/special-accounts.md) |
@@ -63,9 +63,9 @@ UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no brows
 | Booking records     | API  |       6 |         12 | [api/bookings.md](api/bookings.md)               |
 | Booking search      | API  |       6 |          6 | [api/search.md](api/search.md)                   |
 | Booking field rules | API  |       7 |          8 | [api/field-rules.md](api/field-rules.md)         |
-| **Total**           |      |  **57** |     **79** |                                                  |
+| **Total**           |      |  **58** |     **80** |                                                  |
 
-UI is 32 stories and 44 test cases. API is 25 stories and 35 test cases.
+UI is 33 stories and 45 test cases. API is 25 stories and 35 test cases.
 
 ## Smoke
 
