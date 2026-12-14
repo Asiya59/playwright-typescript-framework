@@ -77,6 +77,22 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /booking with a raw body and an explicit content type.
+   * postBookingBody always sends JSON. A string here is sent unchanged,
+   * so a test can pass XML. Accept stays JSON: the response shape is the test's to check.
+   */
+  postBookingRaw(body: string, contentType: string): Promise<APIResponse> {
+    return this.request.post('/booking', {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': contentType,
+      },
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   getBooking(id: number): Promise<APIResponse> {
     return this.request.get(`/booking/${id}`, {
       headers: { Accept: 'application/json' },

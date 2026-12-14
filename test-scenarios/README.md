@@ -47,7 +47,7 @@ Each feature file has the user stories for that feature. Each story has the stan
 | Automated       | **Yes** for every case in this catalog. `@smoke` is called out when that test carries the tag. Every case is also `@regression`. UI cases are `@ui`. API cases are `@api`.                                                |
 | Spec            | A relative link to the spec file, and the exact `test()` title. Search the file for that title.                                                                                                                           |
 
-UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 43 UI cases on 3 browsers, plus 33 API cases: 162 test runs.
+UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 43 UI cases on 3 browsers, plus 34 API cases: 163 test runs.
 
 ## Coverage summary
 
@@ -60,12 +60,12 @@ UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no brows
 | Special accounts    | UI   |      11 |         11 | [ui/special-accounts.md](ui/special-accounts.md) |
 | Health check        | API  |       1 |          1 | [api/health.md](api/health.md)                   |
 | Authentication      | API  |       5 |          8 | [api/auth.md](api/auth.md)                       |
-| Booking records     | API  |       5 |         11 | [api/bookings.md](api/bookings.md)               |
+| Booking records     | API  |       6 |         12 | [api/bookings.md](api/bookings.md)               |
 | Booking search      | API  |       6 |          6 | [api/search.md](api/search.md)                   |
 | Booking field rules | API  |       6 |          7 | [api/field-rules.md](api/field-rules.md)         |
-| **Total**           |      |  **54** |     **76** |                                                  |
+| **Total**           |      |  **55** |     **77** |                                                  |
 
-UI is 31 stories and 43 test cases. API is 23 stories and 33 test cases.
+UI is 31 stories and 43 test cases. API is 24 stories and 34 test cases.
 
 ## Smoke
 
