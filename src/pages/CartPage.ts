@@ -21,6 +21,14 @@ export class CartPage {
     return this.itemNames.filter({ hasText: name });
   }
 
+  /**
+   * Opens the product page for one line.
+   * Back to products from that page returns to the inventory, not to the cart.
+   */
+  async openItem(name: string): Promise<void> {
+    await this.item(name).click();
+  }
+
   async continueShopping(): Promise<void> {
     await this.continueShoppingButton.click();
   }
