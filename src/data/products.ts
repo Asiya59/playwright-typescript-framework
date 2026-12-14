@@ -22,6 +22,8 @@ export const backpack = {
 
 export const bikeLight = {
   slug: 'sauce-labs-bike-light',
+  // The item page is /inventory-item.html?id=0.
+  id: 0,
   name: 'Sauce Labs Bike Light',
   price: 9.99,
   priceLabel: formatMoney(9.99),
