@@ -11,6 +11,7 @@ import { env } from '../config/env';
 import { buildBooking } from '../data/bookingBuilder';
 import { users } from '../data/users';
 import { CartPage } from '../pages/CartPage';
+import { CatalogLazyLoadPage } from '../pages/CatalogLazyLoadPage';
 import { CatalogSliderPage } from '../pages/CatalogSliderPage';
 import { CatalogSpinnerPage } from '../pages/CatalogSpinnerPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
@@ -28,6 +29,7 @@ type Fixtures = {
   inventoryPage: InventoryPage;
   productPage: ProductPage;
   cartPage: CartPage;
+  catalogLazyLoadPage: CatalogLazyLoadPage;
   catalogSliderPage: CatalogSliderPage;
   catalogSpinnerPage: CatalogSpinnerPage;
   checkoutPage: CheckoutPage;
@@ -64,6 +66,10 @@ export const test = base.extend<Fixtures>({
 
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+
+  catalogLazyLoadPage: async ({ page }, use) => {
+    await use(new CatalogLazyLoadPage(page));
   },
 
   catalogSliderPage: async ({ page }, use) => {
