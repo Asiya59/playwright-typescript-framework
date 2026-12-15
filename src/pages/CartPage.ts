@@ -8,6 +8,11 @@ export class CartPage {
   /** One cell per line. The id is item-quantity. The product list does not use it. */
   readonly quantities: Locator;
   readonly prices: Locator;
+  /**
+   * A cart id the six-product catalog does not have.
+   * The row is empty: no name, no price, and no remove button.
+   */
+  readonly unknownItems: Locator;
 
   constructor(private readonly page: Page) {
     this.checkoutButton = page.getByTestId('checkout');
@@ -15,6 +20,7 @@ export class CartPage {
     this.itemNames = page.getByTestId('inventory-item-name');
     this.quantities = page.getByTestId('item-quantity');
     this.prices = page.getByTestId('inventory-item-price');
+    this.unknownItems = page.locator('.removed_cart_item');
   }
 
   item(name: string): Locator {
