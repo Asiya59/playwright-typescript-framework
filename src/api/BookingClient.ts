@@ -112,6 +112,18 @@ export class BookingClient {
   }
 
   /**
+   * GET /booking/<segment> where the segment is not a plain positive integer.
+   * getBooking always sends a number. A test can send 0, a negative, a word,
+   * or an id with a suffix the server still reads as that booking.
+   */
+  getBookingAt(segment: string): Promise<APIResponse> {
+    return this.request.get(`/booking/${segment}`, {
+      headers: { Accept: 'application/json' },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * GET /booking?checkin=&checkout=
    * Returns booking ids. The test decides which dates count as a match.
    */
