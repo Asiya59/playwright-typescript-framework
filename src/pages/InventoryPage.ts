@@ -17,6 +17,7 @@ export class InventoryPage {
   private readonly prices: Locator;
   private readonly images: Locator;
   private readonly openMenuButton: Locator;
+  private readonly allItemsLink: Locator;
   private readonly logoutLink: Locator;
   private readonly resetLink: Locator;
 
@@ -32,6 +33,7 @@ export class InventoryPage {
     // data-test="open-menu" is on the icon. The button on top of it receives the click.
     this.menuIcon = page.getByTestId('open-menu');
     this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
+    this.allItemsLink = page.getByTestId('inventory-sidebar-link');
     this.logoutLink = page.getByTestId('logout-sidebar-link');
     this.resetLink = page.getByTestId('reset-sidebar-link');
   }
@@ -91,6 +93,17 @@ export class InventoryPage {
   async logout(): Promise<void> {
     await this.openMenuButton.click();
     await this.logoutLink.click();
+  }
+
+  /**
+   * Opens the menu, then clicks All Items.
+   * click() waits until the link is visible and has stopped moving,
+   * so the menu animation does not need a sleep.
+   * All Items returns to the product list from the cart or from checkout.
+   */
+  async openAllItems(): Promise<void> {
+    await this.openMenuButton.click();
+    await this.allItemsLink.click();
   }
 
   /**
