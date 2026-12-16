@@ -6,7 +6,10 @@
  * Price low to high still reorders that catalog after it paints.
  * Checkout still completes after that paint: the bike light can be ordered,
  * and the cart badge is gone on the thank-you page.
- * Only the glitch-user, glitch-sort, and glitch-checkout specs sign in as that account.
+ * Logout after that paint returns to the login form, and the products page
+ * is closed again. The glitch-logout spec checks that.
+ * Only the glitch-user, glitch-sort, glitch-checkout, and glitch-logout specs
+ * sign in as that account.
  * problem_user replaces every product photo on the list with a broken image.
  * Each product link opens the next id. The backpack opens the fleece, and
  * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.

@@ -47,7 +47,7 @@ Each feature file has the user stories for that feature. Each story has the stan
 | Automated       | **Yes** for every case in this catalog. `@smoke` is called out when that test carries the tag. Every case is also `@regression`. UI cases are `@ui`. API cases are `@api`.                                                |
 | Spec            | A relative link to the spec file, and the exact `test()` title. Search the file for that title.                                                                                                                           |
 
-UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 48 UI cases on 3 browsers, plus 37 API cases: 181 test runs.
+UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no browser. The counts below are cases, not browser runs. A full CI run executes 49 UI cases on 3 browsers, plus 39 API cases: 186 test runs.
 
 ## Coverage summary
 
@@ -57,15 +57,15 @@ UI cases run on Chromium, Firefox, and WebKit. API cases run once, with no brows
 | Product catalog     | UI   |       8 |         11 | [ui/catalog.md](ui/catalog.md)                   |
 | Shopping cart       | UI   |       7 |          8 | [ui/cart.md](ui/cart.md)                         |
 | Checkout            | UI   |       5 |         11 | [ui/checkout.md](ui/checkout.md)                 |
-| Special accounts    | UI   |      11 |         11 | [ui/special-accounts.md](ui/special-accounts.md) |
+| Special accounts    | UI   |      12 |         12 | [ui/special-accounts.md](ui/special-accounts.md) |
 | Health check        | API  |       1 |          1 | [api/health.md](api/health.md)                   |
-| Authentication      | API  |       5 |          8 | [api/auth.md](api/auth.md)                       |
-| Booking records     | API  |       6 |         12 | [api/bookings.md](api/bookings.md)               |
+| Authentication      | API  |       6 |          9 | [api/auth.md](api/auth.md)                       |
+| Booking records     | API  |       7 |         13 | [api/bookings.md](api/bookings.md)               |
 | Booking search      | API  |       7 |          7 | [api/search.md](api/search.md)                   |
 | Booking field rules | API  |       8 |          9 | [api/field-rules.md](api/field-rules.md)         |
-| **Total**           |      |  **63** |     **85** |                                                  |
+| **Total**           |      |  **66** |     **88** |                                                  |
 
-UI is 36 stories and 48 test cases. API is 27 stories and 37 test cases.
+UI is 37 stories and 49 test cases. API is 29 stories and 39 test cases.
 
 ## Smoke
 
@@ -92,10 +92,6 @@ From the [roadmap](../docs/ROADMAP.md). These are not started:
 - An accessibility scan of the products page with axe.
 - Screenshot baselines for the products page and the order confirmation.
 - An OpenAPI file checked against the Zod schemas in `src/api/schemas.ts`.
-
-Gaps next to tests that already exist:
-
-- `performance_glitch_user` is followed through add-to-cart, a price sort, and checkout. Logout is not repeated for that account.
 
 ## Related
 
