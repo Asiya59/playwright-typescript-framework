@@ -56,6 +56,22 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /auth with a raw body and an explicit content type.
+   * postAuthBody always sends JSON. A string here is sent unchanged,
+   * so a test can pass the right password under a content type this route refuses.
+   */
+  postAuthRaw(body: string, contentType: string): Promise<APIResponse> {
+    return this.request.post('/auth', {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': contentType,
+      },
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   createBooking(booking: Booking): Promise<APIResponse> {
     return this.request.post('/booking', {
       headers: jsonHeaders,
@@ -107,6 +123,18 @@ export class BookingClient {
   getBookingAccepting(id: number, accept: string): Promise<APIResponse> {
     return this.request.get(`/booking/${id}`, {
       headers: { Accept: accept },
+      timeout: this.timeout,
+    });
+  }
+
+  /**
+   * GET /booking/<segment> where the segment is not a plain positive integer.
+   * getBooking always sends a number. A test can send 0, a negative, a word,
+   * or an id with a suffix the server still reads as that booking.
+   */
+  getBookingAt(segment: string): Promise<APIResponse> {
+    return this.request.get(`/booking/${segment}`, {
+      headers: { Accept: 'application/json' },
       timeout: this.timeout,
     });
   }
