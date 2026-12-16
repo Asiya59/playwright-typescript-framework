@@ -10,7 +10,7 @@ Latest HTML report (after GitHub Pages is switched on): [asiya59.github.io/playw
 
 ## What the suite covers
 
-84 test cases. The 47 UI cases run on Chromium, Firefox, and WebKit. The 37 API cases run once, with no browser. The full catalog, written as features, user stories, and test cases, is in [Test scenarios](test-scenarios/README.md).
+85 test cases. The 48 UI cases run on Chromium, Firefox, and WebKit. The 37 API cases run once, with no browser. The full catalog, written as features, user stories, and test cases, is in [Test scenarios](test-scenarios/README.md).
 
 | Area              | Cases |
 | ----------------- | ----: |
@@ -18,7 +18,7 @@ Latest HTML report (after GitHub Pages is switched on): [asiya59.github.io/playw
 | Catalog           |    11 |
 | Cart              |     8 |
 | Checkout          |    10 |
-| Special accounts  |    11 |
+| Special accounts  |    12 |
 | API               |    37 |
 
 The checkout count includes the order total. That story is [US-UI-CHECKOUT-03](test-scenarios/ui/checkout.md), also written up as [US-01](docs/user-stories/checkout-order-total.md): the shopper reviews item total, 8% tax, and the amount due before paying. Each acceptance criterion maps to a test title in `tests/ui/order-total.spec.ts`.
