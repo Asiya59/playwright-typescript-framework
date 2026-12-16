@@ -56,6 +56,22 @@ export class BookingClient {
     });
   }
 
+  /**
+   * POST /auth with a raw body and an explicit content type.
+   * postAuthBody always sends JSON. A string here is sent unchanged,
+   * so a test can pass the right password under a content type this route refuses.
+   */
+  postAuthRaw(body: string, contentType: string): Promise<APIResponse> {
+    return this.request.post('/auth', {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': contentType,
+      },
+      data: body,
+      timeout: this.timeout,
+    });
+  }
+
   createBooking(booking: Booking): Promise<APIResponse> {
     return this.request.post('/booking', {
       headers: jsonHeaders,
