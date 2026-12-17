@@ -13,6 +13,8 @@ export class CheckoutPage {
   readonly finishButton: Locator;
   readonly cancelButton: Locator;
   readonly error: Locator;
+  /** The button on the error banner. Clicking it removes the message. */
+  readonly errorCloseButton: Locator;
   readonly paymentInfo: Locator;
   readonly shippingInfo: Locator;
   readonly itemTotal: Locator;
@@ -32,6 +34,7 @@ export class CheckoutPage {
     this.finishButton = page.getByTestId('finish');
     this.cancelButton = page.getByTestId('cancel');
     this.error = page.getByTestId('error');
+    this.errorCloseButton = page.getByTestId('error-button');
     this.paymentInfo = page.getByTestId('payment-info-value');
     this.shippingInfo = page.getByTestId('shipping-info-value');
     this.itemTotal = page.getByTestId('subtotal-label');
