@@ -76,8 +76,9 @@ UI cases run on Chromium, Firefox, and WebKit. The spec file is the same for all
 | [US-API-RULES-06](api/field-rules.md) Normalize a stay date that is not on the calendar             | TC-API-RULES-007                                                                                                       | [`booking-date-normalize.spec.ts`](../tests/api/booking-date-normalize.spec.ts)                                                                                                           |
 | [US-API-RULES-07](api/field-rules.md) Trim a guest name on create and keep spaces on patch          | TC-API-RULES-008                                                                                                       | [`booking-name-trim.spec.ts`](../tests/api/booking-name-trim.spec.ts)                                                                                                                     |
 | [US-API-RULES-08](api/field-rules.md) Keep February 29 only in a leap year                          | TC-API-RULES-009                                                                                                       | [`booking-leap-day.spec.ts`](../tests/api/booking-leap-day.spec.ts)                                                                                                                       |
+| [US-API-RULES-09](api/field-rules.md) Store a datetime as its UTC day                               | TC-API-RULES-010                                                                                                       | [`booking-date-clock.spec.ts`](../tests/api/booking-date-clock.spec.ts)                                                                                                                   |
 
-66 stories. 88 test cases.
+67 stories. 89 test cases.
 
 ## Spec file to test cases
 
@@ -171,3 +172,4 @@ UI cases run on Chromium, Firefox, and WebKit. The spec file is the same for all
 | [`tests/api/booking-date-normalize.spec.ts`](../tests/api/booking-date-normalize.spec.ts) | rolls an impossible day forward and stores an unparseable date as 0NaN-aN-aN  | TC-API-RULES-007   |
 | [`tests/api/booking-name-trim.spec.ts`](../tests/api/booking-name-trim.spec.ts)           | trims a guest name on create and keeps spaces on patch                        | TC-API-RULES-008   |
 | [`tests/api/booking-leap-day.spec.ts`](../tests/api/booking-leap-day.spec.ts)             | keeps February 29 in a leap year and rolls it forward otherwise               | TC-API-RULES-009   |
+| [`tests/api/booking-date-clock.spec.ts`](../tests/api/booking-date-clock.spec.ts)         | stores a datetime as its UTC day and pads a short date                        | TC-API-RULES-010   |
