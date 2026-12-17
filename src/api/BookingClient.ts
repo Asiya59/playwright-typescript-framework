@@ -292,6 +292,26 @@ export class BookingClient {
   }
 
   /**
+   * PATCH with the Cookie header supplied by the caller.
+   * partialUpdateBooking always sends `token=<value>`. A test can change the
+   * cookie name, quote the value, add another cookie, or send an empty token.
+   */
+  partialUpdateBookingWithCookie(
+    id: number,
+    patch: Partial<Booking>,
+    cookie: string,
+  ): Promise<APIResponse> {
+    return this.request.patch(`/booking/${id}`, {
+      headers: {
+        ...jsonHeaders,
+        Cookie: cookie,
+      },
+      data: patch,
+      timeout: this.timeout,
+    });
+  }
+
+  /**
    * PATCH with Authorization: Bearer.
    * The token from POST /auth is a cookie value. Sending it as a Bearer token is refused.
    */
