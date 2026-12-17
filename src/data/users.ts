@@ -13,12 +13,16 @@
  * problem_user replaces every product photo on the list with a broken image.
  * Each product link opens the next id. The backpack opens the fleece, and
  * the fleece opens item 6, "ITEM NOT FOUND", priced at $√-1, with the broken image.
+ * The address bar is not off by one. Opening /inventory-item.html?id=4 still
+ * shows the backpack, and id 5 still shows the fleece. Both pages use the real photo.
+ * Adding the backpack from that page puts the backpack in the cart, not the fleece.
  * A real item page still shows that item's photo. Unlike visual_user, every
  * list photo is broken, not only the first one.
  * On checkout, keystrokes in the last name field do not stay there.
  * Each character is written into the first name, and the last name stays empty,
  * so the form still asks for a last name.
- * Only the problem-user, problem-checkout, and problem-item specs sign in as that account.
+ * Only the problem-user, problem-checkout, problem-item, and problem-item-url specs
+ * sign in as that account.
  * error_user can sign in. Its sort control reports a failure instead of reordering.
  * Remove on the product list throws, and the item stays in the cart.
  * Remove on the cart page still works.
