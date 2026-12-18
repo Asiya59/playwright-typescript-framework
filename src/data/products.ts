@@ -18,6 +18,8 @@ export const backpack = {
   priceLabel: formatMoney(29.99),
   description:
     'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
+  // The hash on the end of the file name changes. This prefix does not.
+  image: /sauce-backpack/,
 } as const;
 
 export const bikeLight = {
@@ -27,6 +29,9 @@ export const bikeLight = {
   name: 'Sauce Labs Bike Light',
   price: 9.99,
   priceLabel: formatMoney(9.99),
+  description:
+    "A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.",
+  image: /bike-light/,
 } as const;
 
 export const fleeceJacket = {
@@ -38,6 +43,7 @@ export const fleeceJacket = {
   priceLabel: formatMoney(49.99),
   description:
     "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+  image: /sauce-pullover/,
 } as const;
 
 /**
@@ -69,20 +75,51 @@ export const pricesHighToLow = [49.99, 29.99, 15.99, 15.99, 9.99, 7.99] as const
 
 export const boltShirt = {
   slug: 'sauce-labs-bolt-t-shirt',
+  // The item page is /inventory-item.html?id=1.
+  id: 1,
   name: 'Sauce Labs Bolt T-Shirt',
   price: 15.99,
   priceLabel: formatMoney(15.99),
+  description:
+    'Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.',
+  image: /bolt-shirt/,
 } as const;
 
 /** The other $15.99 shirt. A price sort can list it beside the bolt shirt either way. */
 export const redShirt = {
   slug: 'test.allthethings()-t-shirt-(red)',
+  // The item page is /inventory-item.html?id=3.
+  id: 3,
   name: 'Test.allTheThings() T-Shirt (Red)',
   price: 15.99,
   priceLabel: formatMoney(15.99),
+  description:
+    'This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.',
+  image: /red-tatt/,
 } as const;
 
 export const onesie = {
   slug: 'sauce-labs-onesie',
+  // The item page is /inventory-item.html?id=2.
+  id: 2,
   name: 'Sauce Labs Onesie',
+  price: 7.99,
+  priceLabel: formatMoney(7.99),
+  description:
+    "Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.",
+  image: /red-onesie/,
 } as const;
+
+/**
+ * The six standard products, in the default A-to-Z shelf order.
+ * Each item page shows this name, description, price, and photo.
+ * Adding the backpack from its page is a separate case.
+ */
+export const catalogItems = [
+  backpack,
+  bikeLight,
+  boltShirt,
+  fleeceJacket,
+  onesie,
+  redShirt,
+] as const;
